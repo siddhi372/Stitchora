@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sign Up | Stitchora</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body{
+            min-height:100vh;
+            background:url("https://images.unsplash.com/photo-1521334884684-d80222895322") center/cover no-repeat;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            font-family:'Poppins',sans-serif;
+            padding:40px 20px;
+        }
+        .signup-box{
+            background:rgba(255,255,255,0.95);
+            backdrop-filter:blur(20px);
+            padding:45px 40px;
+            width:450px;
+            border-radius:20px;
+            box-shadow:0 20px 60px rgba(0,0,0,0.3);
+            animation:slideIn 0.5s ease;
+        }
+        @keyframes slideIn{
+            from{opacity:0;transform:translateY(30px);}
+            to{opacity:1;transform:translateY(0);}
+        }
+        h2{
+            text-align:center;
+            margin-bottom:15px;
+            font-family:'Playfair Display',serif;
+            font-size:36px;
+            color:#8b2c2c;
+        }
+        .subtitle{
+            text-align:center;
+            color:#666;
+            font-size:14px;
+            margin-bottom:30px;
+        }
+        label{
+            font-size:14px;
+            font-weight:500;
+            margin-bottom:8px;
+            display:block;
+        }
+        input{
+            width:100%;
+            padding:14px 18px;
+            margin-bottom:18px;
+            border:2px solid #e0d5c8;
+            border-radius:12px;
+            background:#faf8f5;
+        }
+        input:focus{
+            outline:none;
+            border-color:#8b2c2c;
+            box-shadow:0 0 0 4px rgba(139,44,44,0.1);
+            background:#fff;
+        }
+        button{
+            width:100%;
+            padding:15px;
+            border:none;
+            background:linear-gradient(135deg,#8b2c2c,#c9302c);
+            color:white;
+            font-size:16px;
+            font-weight:600;
+            border-radius:12px;
+            cursor:pointer;
+            margin-top:10px;
+        }
+        p{
+            text-align:center;
+            margin-top:20px;
+            font-size:14px;
+        }
+        a{
+            color:#8b2c2c;
+            text-decoration:none;
+            font-weight:500;
+        }
+        a:hover{text-decoration:underline;}
+    </style>
+</head>
+
+<body>
+
+<div class="signup-box">
+    <h2>Create Account</h2>
+    <p class="subtitle">Join Stitchora and start your fashion journey</p>
+
+    <form id="registerForm">
+        <label><i class="fas fa-user"></i> Full Name</label>
+        <input type="text" name="name" required>
+
+        <label><i class="fas fa-envelope"></i> Email</label>
+        <input type="email" name="email" required>
+
+        <label><i class="fas fa-lock"></i> Password</label>
+        <input type="password" name="password" required>
+
+        <label><i class="fas fa-lock"></i> Confirm Password</label>
+        <input type="password" name="confirm_password" required>
+
+        <button type="submit">
+            <i class="fas fa-user-plus"></i> Sign Up
+        </button>
+    </form>
+
+    <p>
+        Already have an account?
+        <a href="login.html">Login</a> |
+        <a href="../../index.html"><i class="fas fa-home"></i> Home</a>
+    </p>
+</div>
+
+<script>
+document.getElementById('registerForm').addEventListener('submit', async function(e){
+    e.preventDefault();
+
+    const name = document.querySelector('[name="name"]').value;
+    const email = document.querySelector('[name="email"]').value;
+    const password = document.querySelector('[name="password"]').value;
+    const confirm_password = document.querySelector('[name="confirm_password"]').value;
+
+    if(password !== confirm_password){
+        alert('Passwords do not match');
+        return;
+    }
+
+    try {
+        const response = await fetch('/api/register/', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json',
+            },
+            body: JSON.stringify({ name, email, password, confirm_password })
+        });
+
+        if (!response.headers.get('content-type')?.includes('application/json')) {
+            const text = await response.text();
+            throw new Error('Server error: ' + text.slice(0, 200));
+        }
+
+        const data = await response.json();
+
+        if(response.status === 201){
+            alert('Registration successful! Please login.');
+            window.location.href = 'login.html';
+        } else {
+            alert(data.error || 'Registration failed');
+        }
+    } catch (error) {
+        console.error('Registration error:', error);
+        alert('Registration failed. Please try again.');
+    }
+});
+</script>
+
+</body>
+</html>

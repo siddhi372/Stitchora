@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Couple Stitching | Stitchora</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+html { scroll-behavior: smooth; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: #faf8f5;
+  color: #333;
+  font-family: 'Poppins', sans-serif;
+  overflow-x: hidden;
+}
+
+/* ================= NAVBAR ================= */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 50px;
+  background: linear-gradient(135deg, #fdfcfb 0%, #e2d1c3 100%);
+  border-bottom: 1px solid rgba(139,44,44,0.1);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+}
+
+.nav-left { display: flex; align-items: center; gap: 10px; }
+.logo-container{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  text-decoration:none;
+}
+.logo-img {
+  height: 100px;      /* increase/decrease as needed */
+  width: auto;       /* keeps aspect ratio */
+ transition: transform 0.3s ease; }
+.logo-img:hover { transform: scale(1.05); }
+
+.site-name{
+  font-family:'Playfair Display', serif;
+  font-size:28px;
+  font-weight:700;
+  letter-spacing:2px;
+  color:#8b2c2c;
+}
+
+.nav-center { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+
+.nav-links a {
+  margin: 0 16px;
+  text-decoration: none;
+  color: #444;
+  font-size: 15px;
+  font-weight: 500;
+  padding-bottom: 6px;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #8b2c2c, #ff6b6b);
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+.nav-links a:hover { color: #8b2c2c; }
+.nav-links a.active { font-weight: 600; color: #8b2c2c; }
+
+.search-bar {
+  width: 700px;
+  padding: 12px 24px;
+  border-radius: 50px;
+  border: 2px solid #e0d5c8;
+  font-size: 14px;
+  background: rgba(255,255,255,0.9);
+  transition: all 0.3s ease;
+  font-family: 'Poppins', sans-serif;
+}
+
+.search-bar:focus {
+  outline: none;
+  border-color: #8b2c2c;
+  box-shadow: 0 0 20px rgba(139,44,44,0.15);
+}
+
+.nav-right { display: flex; align-items: center; gap: 16px; }
+
+.cart-icon {
+  position: relative;
+  font-size: 24px;
+  text-decoration: none;
+  color: #333;
+  margin-right: 10px;
+}
+
+.cart-count {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background: linear-gradient(135deg, #8b2c2c, #c9302c);
+  color: #fff;
+  font-size: 11px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.auth-btn {
+  padding: 10px 26px;
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 500;
+  border: 2px solid #8b2c2c;
+  color: #8b2c2c;
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  font-family: 'Poppins', sans-serif;
+}
+
+.auth-btn:hover {
+  background: linear-gradient(135deg, #8b2c2c, #c9302c);
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 20px rgba(139,44,44,0.3);
+}
+
+/* FORM BOX */
+.container{
+  max-width:560px;
+  background:#fff;
+  margin:40px auto;
+  padding:30px;
+  border-radius:12px;
+  box-shadow:0 12px 30px rgba(0,0,0,0.2);
+}
+
+h2{
+  text-align:center;
+  margin-bottom:10px;
+}
+
+.subtitle{
+  text-align:center;
+  font-size:14px;
+  color:#666;
+  margin-bottom:25px;
+}
+
+/* LABELS */
+label{
+  display:block;
+  margin-top:18px;
+  font-size:14px;
+}
+
+/* INPUTS */
+input, textarea{
+  width:100%;
+  padding:10px;
+  margin-top:6px;
+  border-radius:6px;
+  border:1px solid #ccc;
+}
+
+/* UPLOAD */
+.upload-box{
+  margin-top:10px;
+  border:2px dashed #b22222;
+  border-radius:12px;
+  padding:30px;
+  text-align:center;
+  cursor:pointer;
+  background:#fffafa;
+  position:relative;
+  transition:0.3s;
+}
+
+.upload-box:hover{
+  background:#ffecec;
+}
+
+.upload-box span{
+  font-size:45px;
+}
+
+.upload-box h4{
+  margin-top:10px;
+  font-size:16px;
+  color:#b22222;
+}
+
+.upload-box p{
+  font-size:13px;
+  color:#666;
+}
+
+.upload-box input{
+  position:absolute;
+  inset:0;
+  opacity:0;
+  cursor:pointer;
+}
+
+/* IMAGE PREVIEW */
+.preview{
+  display:none;
+  width:100%;
+  margin-top:15px;
+  border-radius:10px;
+  border:1px solid #ddd;
+}
+
+/* BUTTON */
+button{
+  width:100%;
+  margin-top:25px;
+  padding:14px;
+  background:#b22222;
+  border:none;
+  color:#fff;
+  font-size:16px;
+  border-radius:6px;
+  cursor:pointer;
+}
+
+button:hover{
+  background:#8b1a1a;
+}
+
+/* NOTE BELOW BUTTON */
+.note{
+  text-align:center;
+  margin-top:10px;
+  font-size:13px;
+  color:#555;
+}
+
+/* RESPONSIVE */
+@media(max-width:600px){
+  .nav-links,
+  .search-bar{
+    display:none;
+  }
+}
+</style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<!-- FOOTER CSS -->
+<style>
+/* ================= FOOTER ================= */
+footer {
+  background: linear-gradient(135deg, #111 0%, #1a1a1a 100%);
+  color: #fff;
+  padding: 80px 60px 40px;
+  margin-top: 0;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 50px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.footer-brand h4 {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+  margin-bottom: 20px;
+  background: linear-gradient(135deg, #ff6b6b, #ffd93d);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.footer-brand p { font-size: 15px; color: #999; line-height: 1.8; margin-bottom: 25px; }
+
+.social-icons { display: flex; gap: 15px; }
+
+.social-icons a {
+  width: 45px;
+  height: 45px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.social-icons a:hover { background: #8b2c2c; transform: translateY(-5px); }
+.social-icons a i { font-size: 18px; color: #fff; }
+
+footer h5 {
+  margin-bottom: 25px;
+  font-size: 18px;
+  font-weight: 600;
+  position: relative;
+  padding-bottom: 12px;
+}
+
+footer h5::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 40px;
+  height: 2px;
+  background: #8b2c2c;
+}
+
+footer a {
+  color: #999;
+  text-decoration: none;
+  display: block;
+  margin-bottom: 12px;
+  font-size: 15px;
+  transition: all 0.3s ease;
+}
+
+footer a:hover { color: #fff; padding-left: 8px; }
+footer p { font-size: 15px; color: #999; line-height: 1.8; }
+
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.1);
+  margin-top: 50px;
+  padding-top: 30px;
+  text-align: center;
+  font-size: 14px;
+  color: #666;
+}
+
+@media(max-width:900px){
+  .footer-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media(max-width:600px){
+  .footer-grid { grid-template-columns: 1fr; text-align: center; }
+  .social-icons { justify-content: center; }
+}
+</style></head>
+
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+   <div class="nav-left">
+  <a href="../../index.html" class="logo-container">
+    <img src="../../assets/images/logo.jpg" class="logo-img">
+    <span class="site-name">STITCHORA</span>
+  </a>
+</div>
+  <div class="nav-center">
+    <nav class="nav-links">
+      <a href="../../index.html">Home</a>
+      <a href="../categories/men.html">Men</a>
+      <a href="../categories/women.html">Women</a>
+      <a href="../categories/couple.html" class="active">Couple</a>
+      <a href="../info/about.html" >About Us</a>
+      <a href="../info/contact.html">Contact Us</a>
+      <a href="../info/our-work.html">Our Work</a>
+    </nav>
+    <input type="text" class="search-bar" placeholder="🔍 Search for styles, fabrics, designs...">
+  </div>
+  <div class="nav-right">
+    <a href="../user/cart.html" class="cart-icon">
+      <i class="fas fa-shopping-cart"></i>
+      <span id="cartCount" class="cart-count">0</span>
+    </a>
+    <a href="../user/profile.html" class="auth-btn" id="profileBtn" style="display:none">Profile</a>
+    <a href="../auth/login.html" class="auth-btn" id="loginBtn">Login</a>
+    <a href="../auth/register.html" class="auth-btn" id="registerBtn">Register</a>
+    <a href="#" class="auth-btn" id="logoutBtn" style="display:none" onclick="logout()">Logout</a>
+  </div>
+</header>
+
+<script>
+function updateCartCount(){
+  const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+  document.getElementById('cartCount').innerText = cart.length;
+}
+function checkAuth(){
+  const user = localStorage.getItem('user');
+  if(user){
+    document.getElementById('loginBtn').style.display='none';
+    document.getElementById('registerBtn').style.display='none';
+    document.getElementById('logoutBtn').style.display='inline-block';
+    document.getElementById('profileBtn').style.display='inline-block';
+  }
+}
+function logout(){
+  localStorage.removeItem('user');
+  location.reload();
+}
+updateCartCount();
+checkAuth();
+</script>
+
+<script src="../../assets/js/fallback.js"></script>
+
+<!-- FORM -->
+<div class="container">
+  <h2>Couple Custom Stitching</h2>
+  <p class="subtitle">Upload designs for both partners and book a tailor visit</p>
+
+  <form id="coupleStitchForm" onsubmit="event.preventDefault(); submitCoupleStitchForm();">
+    <label>Design Reference – His</label>
+    <div class="upload-box">
+      <span>👔</span>
+      <h4>Upload His Outfit Design</h4>
+      <p>JPG, PNG • Mobile photo accepted</p>
+      <input type="file" accept="image/*" onchange="preview(event,'hisPreview')" required>
+    </div>
+    <img id="hisPreview" class="preview">
+
+    <label>Design Reference – Her</label>
+    <div class="upload-box">
+      <span>👗</span>
+      <h4>Upload Her Outfit Design</h4>
+      <p>JPG, PNG • Mobile photo accepted</p>
+      <input type="file" accept="image/*" onchange="preview(event,'herPreview')" required>
+    </div>
+    <img id="herPreview" class="preview">
+
+    <label>Fabric Preference</label>
+    <input type="text" placeholder="Cotton, Silk, Linen..." required>
+
+    <label>Home Address</label>
+    <textarea placeholder="Enter full address for tailor visit" required></textarea>
+
+    <label>Preferred Visit Date</label>
+    <input type="date" required>
+
+    <button type="submit">Request Tailor Visit</button>
+    <p class="note">
+      Don’t worry — 2 tailors will be provided, one for men and one for women measurements.😄
+    </p>
+  </form>
+  <div id="tailorBookedPopup" style="display:none;position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(0,0,0,0.4);z-index:9999;justify-content:center;align-items:center;">
+    <div style="background:#fff;padding:32px 24px;border-radius:12px;box-shadow:0 4px 24px rgba(0,0,0,0.15);text-align:center;max-width:90vw;">
+      <h3 style="margin-bottom:16px;">Tailor booked successfully</h3>
+      <p style="font-size:16px;">We will contact you soon.</p>
+      <button onclick="closeTailorBookedPopup()" style="margin-top:18px;padding:8px 24px;background:#b22222;color:#fff;border:none;border-radius:6px;font-size:15px;cursor:pointer;">OK</button>
+    </div>
+  </div>
+</div>
+
+<script>
+function preview(event, id){
+  const img = document.getElementById(id);
+  img.src = URL.createObjectURL(event.target.files[0]);
+  img.style.display = "block";
+}
+
+function showTailorBookedPopup() {
+  document.getElementById('tailorBookedPopup').style.display = 'flex';
+}
+
+function closeTailorBookedPopup() {
+  document.getElementById('tailorBookedPopup').style.display = 'none';
+}
+
+async function submitCoupleStitchForm() {
+  const form = document.getElementById('coupleStitchForm');
+  const formData = new FormData();
+
+  // Get user info with defaults
+  const user = localStorage.getItem('user') ? JSON.parse(localStorage.getItem('user')) : {};
+  const username = user.name || 'Guest';
+  const email = user.email || 'no-email@example.com';
+  formData.append('username', username);
+  formData.append('email', email);
+
+  // Get form fields
+  formData.append('address', form.querySelector('textarea').value);
+  formData.append('fabric_preference', form.querySelector('input[type="text"]').value);
+  formData.append('visit_date', form.querySelector('input[type="date"]').value);
+
+  // Get files
+  const fileInputs = form.querySelectorAll('input[type="file"]');
+  const hisFile = fileInputs[0] ? fileInputs[0].files[0] : null;
+  const herFile = fileInputs[1] ? fileInputs[1].files[0] : null;
+  if (hisFile) formData.append('his_design', hisFile);
+  if (herFile) formData.append('her_design', herFile);
+
+  try {
+    const res = await fetch('/api/tailor-booking/', {
+      method: 'POST',
+      body: formData
+    });
+    if (res.ok) {
+      showTailorBookedPopup();
+      form.reset();
+      document.getElementById('hisPreview').style.display = 'none';
+      document.getElementById('herPreview').style.display = 'none';
+    } else {
+      const errorData = await res.json();
+      console.error('Server error:', errorData);
+      alert('Failed to book tailor. Please check all fields and try again.');
+    }
+  } catch (err) {
+    console.error('Error:', err);
+    alert('Error booking tailor.');
+  }
+}
+</script>
+
+<!-- FOOTER -->
+<footer id="contact">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <h4>Stitchora</h4>
+      <p>Your one-stop destination for premium fashion rentals, custom stitching, and AI-powered styling recommendations.</p>
+      <div class="social-icons">
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-facebook"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-linkedin"></i></a>
+      </div>
+    </div>
+    <div>
+      <h5>Quick Links</h5>
+      <a href="../../categories/men.html">Men</a>
+      <a href="../../categories/women.html">Women</a>
+      <a href="../../categories/couple.html">Couples</a>
+      <a href="../../services/ai-styling.html">AI Styling</a>
+    </div>
+    <div>
+      <h5>Company</h5>
+      <a href="../../info/about.html">About Us</a>
+      <a href="../../info/contact.html">Contact</a>
+      <a href="../../info/our-work.html">Our Work</a>
+      <a href="../../services/sell.html">Sell</a>
+    </div>
+    <div>
+      <h5>Contact</h5>
+      <p><i class="fas fa-map-marker-alt"></i> Dhaka, Bangladesh</p>
+      <p><i class="fas fa-envelope"></i> support@stitchora.com</p>
+      <p><i class="fas fa-phone"></i> +880 1234 567890</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Stitchora. All rights reserved. Made with ❤️ by Stitchora</p>
+  </div>
+</footer>
+
+</body>
+</html>

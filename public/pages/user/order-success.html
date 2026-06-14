@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Order Success | Stitchora</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body { 
+  font-family: 'Poppins', sans-serif; 
+  background: #111; 
+  color: #fff;
+  margin: 0; 
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+.success-container {
+  text-align: center; 
+  background: rgba(34,34,34,0.95); 
+  padding: 50px; 
+  border-radius: 20px; 
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  max-width: 600px;
+  margin: 50px auto;
+  position: relative;
+  z-index: 1;
+}
+
+.success-container h1 { font-size: 48px; color: #ffcc00; margin-bottom: 20px; }
+.success-container p { font-size: 18px; color: #ddd; margin-bottom: 10px; }
+
+.order-details {
+  background: rgba(255,255,255,0.1);
+  padding: 25px;
+  border-radius: 12px;
+  margin: 30px 0;
+  text-align: left;
+  border: 1px solid rgba(255,255,255,0.2);
+}
+
+.order-details h3 {
+  color: #ffcc00;
+  margin-bottom: 15px;
+  font-size: 18px;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  font-size: 15px;
+}
+
+.detail-row:last-child {
+  border-bottom: none;
+}
+
+.detail-label {
+  color: #bbb;
+}
+
+.detail-value {
+  color: #fff;
+  font-weight: 500;
+}
+
+.items-list {
+  background: rgba(255,255,255,0.05);
+  padding: 20px;
+  border-radius: 12px;
+  margin: 20px 0;
+  text-align: left;
+}
+
+.items-list h4 {
+  color: #ffcc00;
+  margin-bottom: 15px;
+}
+
+.item-card {
+  background: rgba(255,255,255,0.08);
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+.item-card:last-child {
+  margin-bottom: 0;
+}
+
+.item-name {
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 5px;
+}
+
+.item-info {
+  color: #bbb;
+  font-size: 13px;
+}
+
+.success-container a { 
+  display: inline-block; 
+  padding: 12px 30px; 
+  background: #b22222; 
+  color: #fff; 
+  text-decoration: none; 
+  border-radius: 10px; 
+  font-weight: 500; 
+  margin: 8px; 
+  transition: all 0.3s ease;
+}
+
+.success-container a:hover { background: #8b1a1a; }
+
+canvas { 
+  position: fixed;
+  top: 0; 
+  left: 0; 
+  width: 100%; 
+  height: 100%; 
+  z-index: 0; 
+  pointer-events: none; 
+}
+</style>
+</head>
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<div class="success-container">
+  <h1>🎉 Order Confirmed!</h1>
+  <p>Thank you for renting with Stitchora. Your outfits will be delivered soon.</p>
+  
+  <div class="order-details" id="orderDetails" style="display:none;">
+    <h3>Order Details</h3>
+    <div class="detail-row">
+      <span class="detail-label">Order ID:</span>
+      <span class="detail-value" id="orderId">-</span>
+    </div>
+    <div class="detail-row">
+      <span class="detail-label">Total Amount:</span>
+      <span class="detail-value" id="orderTotal">₹0</span>
+    </div>
+    <div class="detail-row">
+      <span class="detail-label">Delivery Address:</span>
+      <span class="detail-value" id="orderAddress">-</span>
+    </div>
+    <div class="detail-row">
+      <span class="detail-label">Order Date:</span>
+      <span class="detail-value" id="orderDate">-</span>
+    </div>
+  </div>
+
+  <div class="items-list" id="itemsList" style="display:none;">
+    <h4>📦 Items in Your Order</h4>
+    <div id="itemsContainer"></div>
+  </div>
+  
+  <a href="../../index.html">Go to Homepage</a>
+  <a href="profile.html">View My Rentals</a>
+</div>
+
+<script>
+// Display order details
+function displayOrderDetails() {
+  const orders = JSON.parse(localStorage.getItem("orders")) || [];
+  if(orders.length === 0) return;
+  
+  // Get the last order
+  const order = orders[orders.length - 1];
+  
+  // Display order details
+  document.getElementById('orderId').innerText = '#' + order.orderId;
+  document.getElementById('orderTotal').innerText = '₹' + order.total;
+  document.getElementById('orderAddress').innerText = order.address;
+  document.getElementById('orderDate').innerText = new Date(order.bookedOn).toLocaleString();
+  document.getElementById('orderDetails').style.display = 'block';
+  
+  // Display items
+  const itemsContainer = document.getElementById('itemsContainer');
+  itemsContainer.innerHTML = order.items.map(item => `
+    <div class="item-card">
+      <div class="item-name">${item.name}</div>
+      <div class="item-info">Rental: ${item.fromDate} to ${item.toDate}</div>
+      <div class="item-info">₹${item.price}/day × ${item.days || 0} days = ₹${item.subtotal}</div>
+    </div>
+  `).join('');
+  document.getElementById('itemsList').style.display = 'block';
+}
+
+displayOrderDetails();
+
+const canvas = document.getElementById('fireworks');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let fireworks = [];
+let particles = [];
+const gravity = 0.06;
+const friction = 0.98;
+const colors = ['#ff0043','#ff7f00','#ffff00','#00ff00','#00ffff','#0040ff','#ff00ff','#ff1493'];
+
+class Firework {
+  constructor() {
+    this.x = Math.random() * canvas.width;
+    this.y = canvas.height;
+    this.targetY = Math.random() * canvas.height/2;
+    this.speed = Math.random() * 3 + 3;
+    this.angle = -Math.PI/2;
+    this.trail = [];
+    this.color = colors[Math.floor(Math.random()*colors.length)];
+    this.exploded = false;
+  }
+  update() {
+    if(!this.exploded){
+      this.trail.push({x:this.x, y:this.y});
+      if(this.trail.length>10) this.trail.shift();
+      this.y += this.speed * Math.sin(this.angle);
+      if(this.y <= this.targetY){
+        this.explode();
+        this.exploded = true;
+      }
+    }
+  }
+  explode() {
+    const particleCount = 50 + Math.floor(Math.random()*30);
+    for(let i=0;i<particleCount;i++){
+      particles.push(new Particle(this.x,this.y,this.color));
+    }
+  }
+  draw() {
+    ctx.beginPath();
+    ctx.moveTo(this.x, this.y);
+    if(this.trail.length>1){
+      for(let i=0;i<this.trail.length;i++){
+        ctx.lineTo(this.trail[i].x, this.trail[i].y);
+      }
+    }
+    ctx.strokeStyle = this.color;
+    ctx.stroke();
+  }
+}
+
+class Particle {
+  constructor(x,y,color){
+    this.x = x;
+    this.y = y;
+    this.speed = Math.random()*5 + 2;
+    this.angle = Math.random()*Math.PI*2;
+    this.friction = friction;
+    this.gravity = gravity;
+    this.alpha = 1;
+    this.decay = Math.random()*0.015+0.01;
+    this.color = color;
+  }
+  update(){
+    this.speed *= this.friction;
+    this.x += Math.cos(this.angle)*this.speed;
+    this.y += Math.sin(this.angle)*this.speed + this.gravity;
+    this.alpha -= this.decay;
+  }
+  draw(){
+    ctx.save();
+    ctx.globalAlpha = this.alpha;
+    ctx.beginPath();
+    ctx.arc(this.x,this.y,2,0,Math.PI*2);
+    ctx.fillStyle = this.color;
+    ctx.fill();
+    ctx.restore();
+  }
+}
+
+function animate(){
+  requestAnimationFrame(animate);
+  ctx.fillStyle = "rgba(17,17,17,0.2)";
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+
+  if(Math.random()<0.05){
+    fireworks.push(new Firework());
+  }
+
+  fireworks.forEach((f,i)=>{
+    f.update();
+    f.draw();
+    if(f.exploded) fireworks.splice(i,1);
+  });
+
+  particles.forEach((p,i)=>{
+    p.update();
+    if(p.alpha<=0) particles.splice(i,1);
+    else p.draw();
+  });
+}
+
+window.addEventListener('resize',()=>{
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+});
+
+animate();
+</script>
+</body>
+</html>

@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Cart | Stitchora</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+html { scroll-behavior: smooth; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: #faf8f5;
+  color: #333;
+  font-family: 'Poppins', sans-serif;
+  overflow-x: hidden;
+}
+
+/* NAVBAR */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 50px;
+  background: linear-gradient(135deg, #fdfcfb 0%, #e2d1c3 100%);
+  border-bottom: 1px solid rgba(139,44,44,0.1);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+}
+
+.nav-left { display: flex; align-items: center; gap: 10px; }
+.logo-img { height: 55px; width: auto; transition: transform 0.3s ease; }
+.logo-img:hover { transform: scale(1.05); }
+
+.nav-center { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+
+.nav-links a {
+  margin: 0 16px;
+  text-decoration: none;
+  color: #444;
+  font-size: 15px;
+  font-weight: 500;
+  padding-bottom: 6px;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #8b2c2c, #ff6b6b);
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+.nav-links a:hover { color: #8b2c2c; }
+.nav-links a.active { font-weight: 600; color: #8b2c2c; }
+
+.search-bar {
+  width: 500px;
+  padding: 12px 24px;
+  border-radius: 50px;
+  border: 2px solid #e0d5c8;
+  font-size: 14px;
+  background: rgba(255,255,255,0.9);
+  transition: all 0.3s ease;
+}
+
+.search-bar:focus {
+  outline: none;
+  border-color: #8b2c2c;
+  box-shadow: 0 0 20px rgba(139,44,44,0.15);
+}
+
+.nav-right { display: flex; align-items: center; gap: 16px; }
+
+.cart-icon {
+  position: relative;
+  font-size: 24px;
+  text-decoration: none;
+  color: #333;
+  margin-right: 10px;
+}
+
+.cart-count {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background: linear-gradient(135deg, #8b2c2c, #c9302c);
+  color: #fff;
+  font-size: 11px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.auth-btn {
+  padding: 10px 26px;
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 500;
+  border: 2px solid #8b2c2c;
+  color: #8b2c2c;
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.auth-btn:hover {
+  background: linear-gradient(135deg, #8b2c2c, #c9302c);
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 20px rgba(139,44,44,0.3);
+}
+
+/* MAIN CONTENT */
+.container {
+  max-width: 1200px;
+  margin: 60px auto;
+  padding: 0 40px;
+}
+
+.page-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 42px;
+  margin-bottom: 40px;
+  color: #222;
+  text-align: center;
+}
+
+.cart-layout {
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  gap: 40px;
+}
+
+/* CART ITEMS */
+.cart-items {
+  background: #fff;
+  border-radius: 24px;
+  padding: 35px;
+  box-shadow: 0 15px 50px rgba(0,0,0,0.08);
+}
+
+.cart-item {
+  display: flex;
+  gap: 25px;
+  padding: 30px 0;
+  border-bottom: 2px solid #f5f5f5;
+  transition: all 0.3s ease;
+}
+
+.cart-item:hover {
+  background: #fafafa;
+  padding-left: 15px;
+  padding-right: 15px;
+  margin: 0 -15px;
+  border-radius: 16px;
+}
+
+.cart-item:last-child {
+  border-bottom: none;
+}
+
+.cart-item img {
+  width: 140px;
+  height: 170px;
+  object-fit: cover;
+  border-radius: 16px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+.item-details {
+  flex: 1;
+}
+
+.item-details h3 {
+  font-size: 20px;
+  font-weight: 600;
+  color: #222;
+  margin-bottom: 10px;
+}
+
+.item-details .price {
+  font-size: 22px;
+  background: linear-gradient(135deg, #8b2c2c, #ff6b6b);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 700;
+  margin-bottom: 15px;
+  display: inline-block;
+}
+
+.item-details .date-inputs {
+  margin-top: 15px;
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.item-details .date-inputs label {
+  font-size: 14px;
+  color: #666;
+}
+
+.item-details .date-inputs input {
+  padding: 8px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  margin-top: 4px;
+  display: block;
+}
+
+.item-subtotal {
+  margin-top: 10px;
+  font-weight: 600;
+  color: #333;
+}
+
+.remove-btn {
+  background: none;
+  border: none;
+  color: #b22222;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 5px 10px;
+  margin-top: 10px;
+}
+
+.remove-btn:hover {
+  text-decoration: underline;
+}
+
+/* ORDER SUMMARY */
+.order-summary {
+  background: #fff;
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+  height: fit-content;
+  position: sticky;
+  top: 20px;
+}
+
+.order-summary h3 {
+  font-size: 20px;
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #eee;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  font-size: 15px;
+}
+
+.summary-row.total {
+  font-size: 20px;
+  font-weight: bold;
+  color: #b22222;
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 2px solid #eee;
+}
+
+.checkout-btn {
+  width: 100%;
+  padding: 15px;
+  background: #b22222;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+.checkout-btn:hover {
+  background: #8b1a1a;
+}
+
+.checkout-btn:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+.continue-shopping {
+  display: block;
+  text-align: center;
+  margin-top: 15px;
+  color: #666;
+  text-decoration: none;
+}
+
+.continue-shopping:hover {
+  color: #b22222;
+}
+
+/* EMPTY CART */
+.empty-cart {
+  text-align: center;
+  padding: 60px 20px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+.empty-cart h3 {
+  font-size: 24px;
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.empty-cart p {
+  color: #666;
+  margin-bottom: 25px;
+}
+
+.empty-cart a {
+  display: inline-block;
+  padding: 14px 35px;
+  background: #b22222;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 25px;
+}
+
+.empty-cart a:hover {
+  background: #8b1a1a;
+}
+
+/* CHECKOUT FORM */
+.checkout-form {
+  margin-top: 20px;
+  display: none;
+}
+
+.checkout-form label {
+  display: block;
+  font-size: 14px;
+  margin-top: 12px;
+  color: #333;
+}
+
+.checkout-form input,
+.checkout-form textarea {
+  width: 100%;
+  padding: 10px;
+  margin-top: 5px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+}
+
+@media(max-width:800px){
+  .cart-layout {
+    grid-template-columns: 1fr;
+  }
+  .cart-item {
+    flex-direction: column;
+  }
+  .cart-item img {
+    width: 100%;
+    height: 200px;
+  }
+  .nav-links {
+    display: none;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+  <div class="nav-left">
+    <a href="../../index.html"><img src="../../assets/images/logo.jpg" class="logo-img" alt="Stitchora"></a>
+  </div>
+  <div class="nav-center">
+    <nav class="nav-links">
+      <a href="../../index.html">Home</a>
+      <a href="../categories/men.html">Men</a>
+      <a href="../categories/women.html">Women</a>
+      <a href="../categories/couple.html">Couple</a>
+      <a href="../info/about.html">About Us</a>
+      <a href="../info/contact.html">Contact Us</a>
+      <a href="../info/our-work.html">Our Work</a>
+    </nav>
+  </div>
+  <div class="nav-right">
+    <a href="../user/cart.html" class="cart-icon">
+      <i class="fas fa-shopping-cart"></i>
+      <span id="cartCount" class="cart-count">0</span>
+    </a>
+    <a href="profile.html" class="auth-btn" id="profileBtn" style="display:none">Profile</a>
+    <a href="../auth/login.html" class="auth-btn" id="loginBtn">Login</a>
+    <a href="../auth/register.html" class="auth-btn" id="registerBtn">Register</a>
+    <a href="#" class="auth-btn" id="logoutBtn" style="display:none" onclick="logout()">Logout</a>
+  </div>
+</header>
+
+<div class="container">
+  <h1 class="page-title">My Cart</h1>
+  
+  <!-- Empty Cart State -->
+  <div class="empty-cart" id="emptyCart" style="display:none">
+    <h3>Your cart is empty</h3>
+    <p>Add some outfits to your cart to rent them!</p>
+    <a href="../categories/men.html">Browse Outfits</a>
+  </div>
+  
+  <!-- Cart Content -->
+  <div class="cart-layout" id="cartLayout">
+    <div class="cart-items" id="cartItems">
+      <!-- Cart items will be loaded here -->
+    </div>
+    
+    <div class="order-summary">
+      <h3>Order Summary</h3>
+      <div class="summary-row">
+        <span>Items (<span id="itemCount">0</span>)</span>
+        <span>₹<span id="subtotal">0</span></span>
+      </div>
+      <div class="summary-row total">
+        <span>Total</span>
+        <span>₹<span id="grandTotal">0</span></span>
+      </div>
+      
+      <div class="checkout-form" id="checkoutForm">
+        <label>Your Name</label>
+        <input type="text" id="customerName" readonly style="background:#f0f0f0;cursor:not-allowed;">
+        <label>Your Email</label>
+        <input type="email" id="customerEmail" readonly style="background:#f0f0f0;cursor:not-allowed;">
+        <label>Delivery Address</label>
+        <textarea id="customerAddress" rows="3" required></textarea>
+      </div>
+      
+      <button class="checkout-btn" id="checkoutBtn" onclick="handleCheckout()">Proceed to Checkout</button>
+      <a href="../categories/men.html" class="continue-shopping">Continue Shopping</a>
+    </div>
+  </div>
+</div>
+
+
+<script>
+/* ===============================
+   🔒 BLOCK CART PAGE FOR LOGGED-OUT USERS
+================================ */
+const loggedInUser = localStorage.getItem('user');
+
+if (!loggedInUser) {
+  alert('Please login first to view your cart');
+  window.location.href = '../auth/login.html';
+}
+
+/* ===============================
+   🛒 CART INITIALIZATION
+================================ */
+let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+let checkoutMode = false;
+
+/* ===============================
+   🔢 UPDATE CART COUNT
+================================ */
+function updateCartCount(){
+  const cartCountEl = document.getElementById('cartCount');
+  if(cartCountEl){
+    cartCountEl.innerText = cart.length;
+  }
+}
+
+/* ===============================
+   👤 AUTH UI HANDLING
+================================ */
+function checkAuth(){
+  const user = localStorage.getItem('user');
+
+  if(user){
+    document.getElementById('loginBtn').style.display = 'none';
+    document.getElementById('registerBtn').style.display = 'none';
+    document.getElementById('logoutBtn').style.display = 'inline-block';
+    document.getElementById('profileBtn').style.display = 'inline-block';
+
+    const userData = JSON.parse(user);
+    document.getElementById('customerName').value = userData.name || '';
+    document.getElementById('customerEmail').value = userData.email || '';
+  }
+}
+
+/* ===============================
+   🚪 LOGOUT
+================================ */
+function logout(){
+  localStorage.removeItem('user');
+  localStorage.removeItem('cart');
+  sessionStorage.clear();
+  window.location.href = '../../index.html';
+}
+
+/* ===============================
+   🧾 RENDER CART ITEMS (WITH DATES)
+================================ */
+function renderCart(){
+  if(cart.length === 0){
+    document.getElementById('emptyCart').style.display = 'block';
+    document.getElementById('cartLayout').style.display = 'none';
+    return;
+  }
+
+  document.getElementById('emptyCart').style.display = 'none';
+  document.getElementById('cartLayout').style.display = 'grid';
+
+  const container = document.getElementById('cartItems');
+  container.innerHTML = cart.map((item, index) => `
+    <div class="cart-item">
+      <img src="${item.img}" alt="${item.name}"
+           onerror="this.src='https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400'">
+      <div class="item-details">
+        <h3>${item.name}</h3>
+        <p class="price">₹${item.price} / day</p>
+
+        <div class="date-inputs">
+          <div>
+            <label>From Date</label>
+            <input type="date"
+                   id="from-${index}"
+                   value="${item.fromDate || ''}"
+                   onchange="updateDates(${index})">
+          </div>
+          <div>
+            <label>To Date</label>
+            <input type="date"
+                   id="to-${index}"
+                   value="${item.toDate || ''}"
+                   onchange="updateDates(${index})">
+          </div>
+        </div>
+
+        <p class="item-subtotal">
+          Subtotal: ₹<span id="subtotal-${index}">${item.subtotal || 0}</span>
+        </p>
+
+        <button class="remove-btn" onclick="removeItem(${index})">✕ Remove</button>
+      </div>
+    </div>
+  `).join('');
+
+  updateTotals();
+}
+
+/* ===============================
+   📅 UPDATE DATES & SUBTOTAL
+================================ */
+function updateDates(index){
+  const fromDate = document.getElementById(`from-${index}`).value;
+  const toDate = document.getElementById(`to-${index}`).value;
+
+  cart[index].fromDate = fromDate;
+  cart[index].toDate = toDate;
+
+  if(fromDate && toDate){
+    const d1 = new Date(fromDate);
+    const d2 = new Date(toDate);
+    const days = Math.ceil((d2 - d1) / (1000 * 60 * 60 * 24)) + 1;
+
+    cart[index].days = days > 0 ? days : 0;
+    cart[index].subtotal = days > 0 ? days * cart[index].price : 0;
+  } else {
+    cart[index].days = 0;
+    cart[index].subtotal = 0;
+  }
+
+  document.getElementById(`subtotal-${index}`).innerText = cart[index].subtotal;
+  localStorage.setItem('cart', JSON.stringify(cart));
+  updateTotals();
+}
+
+/* ===============================
+   ❌ REMOVE ITEM
+================================ */
+function removeItem(index){
+  cart.splice(index, 1);
+  localStorage.setItem('cart', JSON.stringify(cart));
+  updateCartCount();
+  renderCart();
+}
+
+/* ===============================
+   💰 UPDATE TOTALS
+================================ */
+function updateTotals(){
+  const subtotal = cart.reduce((sum, item) => sum + (item.subtotal || 0), 0);
+  document.getElementById('itemCount').innerText = cart.length;
+  document.getElementById('subtotal').innerText = subtotal;
+  document.getElementById('grandTotal').innerText = subtotal;
+}
+
+/* ===============================
+   💳 CHECKOUT HANDLER
+================================ */
+function handleCheckout(){
+  if(!checkoutMode){
+    const allHaveDates = cart.every(
+      item => item.fromDate && item.toDate && item.subtotal > 0
+    );
+
+    if(!allHaveDates){
+      alert('Please select rental dates for all items');
+      return;
+    }
+
+    document.getElementById('checkoutForm').style.display = 'block';
+    document.getElementById('checkoutBtn').innerText = 'Proceed to Payment';
+    checkoutMode = true;
+    return;
+  }
+
+  const user = JSON.parse(localStorage.getItem('user'));
+  const address = document.getElementById('customerAddress').value.trim();
+
+  if(!address){
+    alert('Please enter delivery address');
+    return;
+  }
+
+  const total = cart.reduce((sum, item) => sum + (item.subtotal || 0), 0);
+
+  sessionStorage.setItem('checkoutData', JSON.stringify({
+    cart,
+    address,
+    total,
+    user
+  }));
+
+  window.location.href = 'payment.html';
+}
+
+/* ===============================
+   🚀 INIT
+================================ */
+checkAuth();
+updateCartCount();
+renderCart();
+</script>
+
+
+
+<!-- FOOTER -->
+<footer style="background: linear-gradient(135deg, #111 0%, #1a1a1a 100%); color: #fff; padding: 80px 60px 40px; margin-top: 100px;">
+  <div style="display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 50px; max-width: 1200px; margin: 0 auto;">
+    <div>
+      <h4 style="font-family: 'Playfair Display', serif; font-size: 32px; margin-bottom: 20px; background: linear-gradient(135deg, #ff6b6b, #ffd93d); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Stitchora</h4>
+      <p style="font-size: 15px; color: #999; line-height: 1.8; margin-bottom: 25px;">Your one-stop destination for premium fashion rentals, custom stitching, and AI-powered styling recommendations.</p>
+      <div style="display: flex; gap: 15px;">
+        <a href="#" style="width: 45px; height: 45px; background: rgba(255,255,255,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease;"><i class="fab fa-instagram" style="font-size: 18px; color: #fff;"></i></a>
+        <a href="#" style="width: 45px; height: 45px; background: rgba(255,255,255,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease;"><i class="fab fa-facebook-f" style="font-size: 18px; color: #fff;"></i></a>
+        <a href="#" style="width: 45px; height: 45px; background: rgba(255,255,255,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease;"><i class="fab fa-twitter" style="font-size: 18px; color: #fff;"></i></a>
+        <a href="#" style="width: 45px; height: 45px; background: rgba(255,255,255,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease;"><i class="fab fa-linkedin-in" style="font-size: 18px; color: #fff;"></i></a>
+      </div>
+    </div>
+    
+    <div>
+      <h5 style="margin-bottom: 25px; font-size: 18px; font-weight: 600; position: relative; padding-bottom: 12px;">Quick Links</h5>
+      <a href="../categories/men.html" style="color: #999; text-decoration: none; display: block; margin-bottom: 12px; font-size: 15px; transition: all 0.3s ease;">Men's Collection</a>
+      <a href="../categories/women.html" style="color: #999; text-decoration: none; display: block; margin-bottom: 12px; font-size: 15px; transition: all 0.3s ease;">Women's Collection</a>
+      <a href="../categories/couple.html" style="color: #999; text-decoration: none; display: block; margin-bottom: 12px; font-size: 15px; transition: all 0.3s ease;">Couple Outfits</a>
+      <a href="../services/ai-styling.html" style="color: #999; text-decoration: none; display: block; margin-bottom: 12px; font-size: 15px; transition: all 0.3s ease;">AI Styling</a>
+      <a href="../services/sell.html" style="color: #999; text-decoration: none; display: block; margin-bottom: 12px; font-size: 15px; transition: all 0.3s ease;">Sell Your Clothes</a>
+    </div>
+
+    <div>
+      <h5 style="margin-bottom: 25px; font-size: 18px; font-weight: 600; position: relative; padding-bottom: 12px;">Company</h5>
+      <a href="../info/about.html" style="color: #999; text-decoration: none; display: block; margin-bottom: 12px; font-size: 15px; transition: all 0.3s ease;">About Us</a>
+      <a href="../info/our-work.html" style="color: #999; text-decoration: none; display: block; margin-bottom: 12px; font-size: 15px; transition: all 0.3s ease;">Our Work</a>
+      <a href="#" style="color: #999; text-decoration: none; display: block; margin-bottom: 12px; font-size: 15px; transition: all 0.3s ease;">Terms & Conditions</a>
+      <a href="#" style="color: #999; text-decoration: none; display: block; margin-bottom: 12px; font-size: 15px; transition: all 0.3s ease;">Privacy Policy</a>
+    </div>
+
+    <div>
+      <h5 style="margin-bottom: 25px; font-size: 18px; font-weight: 600; position: relative; padding-bottom: 12px;">Contact</h5>
+      <p style="font-size: 15px; color: #999; line-height: 1.8;"><i class="fas fa-map-marker-alt" style="margin-right:8px;color:#8b2c2c;"></i> Mumbai, India</p>
+      <p style="font-size: 15px; color: #999; line-height: 1.8;"><i class="fas fa-envelope" style="margin-right:8px;color:#8b2c2c;"></i> help@stitchora.com</p>
+      <p style="font-size: 15px; color: #999; line-height: 1.8;"><i class="fas fa-phone" style="margin-right:8px;color:#8b2c2c;"></i> +91 98765 43210</p>
+    </div>
+  </div>
+  
+  <div style="border-top: 1px solid rgba(255,255,255,0.1); margin-top: 50px; padding-top: 30px; text-align: center; font-size: 14px; color: #666;">
+    <p>© 2026 Stitchora. All rights reserved. Made with ❤️ by Stitchora</p>
+  </div>
+</footer>
+
+</body>
+</html>

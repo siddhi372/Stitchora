@@ -1,0 +1,413 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Profile | Stitchora</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+body{margin:0;font-family:Poppins;background:#faf8f5}
+
+/* ================= NAVBAR ================= */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 50px;
+  background: linear-gradient(135deg, #fdfcfb 0%, #e2d1c3 100%);
+  border-bottom: 1px solid rgba(139,44,44,0.1);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+}
+
+.nav-left { display: flex; align-items: center; gap: 10px; }
+.logo-container{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  text-decoration:none;
+}
+.logo-img {
+  height: 100px;
+  width: auto;
+  transition: transform 0.3s ease;
+}
+.logo-img:hover { transform: scale(1.05); }
+
+.site-name{
+  font-family:'Playfair Display', serif;
+  font-size:28px;
+  font-weight:700;
+  letter-spacing:2px;
+  color:#8b2c2c;
+}
+
+.nav-center { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+
+.nav-links a {
+  margin: 0 16px;
+  text-decoration: none;
+  color: #444;
+  font-size: 15px;
+  font-weight: 500;
+  padding-bottom: 6px;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #8b2c2c, #ff6b6b);
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+.nav-links a:hover { color: #8b2c2c; }
+.nav-links a.active { font-weight: 600; color: #8b2c2c; }
+
+.search-bar {
+  width: 700px;
+  padding: 12px 24px;
+  border-radius: 50px;
+  border: 2px solid #e0d5c8;
+  font-size: 14px;
+  background: rgba(255,255,255,0.9);
+  transition: all 0.3s ease;
+  font-family: 'Poppins', sans-serif;
+}
+
+.search-bar:focus {
+  outline: none;
+  border-color: #8b2c2c;
+  box-shadow: 0 0 20px rgba(139,44,44,0.15);
+}
+
+.nav-right { display: flex; align-items: center; gap: 16px; }
+
+.cart-icon {
+  position: relative;
+  font-size: 24px;
+  text-decoration: none;
+  color: #333;
+  margin-right: 10px;
+}
+
+.cart-count {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background: linear-gradient(135deg, #8b2c2c, #c9302c);
+  color: #fff;
+  font-size: 11px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.auth-btn {
+  padding: 10px 26px;
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 500;
+  border: 2px solid #8b2c2c;
+  color: #8b2c2c;
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  font-family: 'Poppins', sans-serif;
+}
+
+.auth-btn:hover {
+  background: linear-gradient(135deg, #8b2c2c, #c9302c);
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 20px rgba(139,44,44,0.3);
+}
+  margin-left:10px;
+}
+
+/* ================= PAGE ================= */
+.container{max-width:1100px;margin:50px auto;padding:0 20px}
+
+.profile-header{
+  display:flex;
+  gap:20px;
+  background:#fff;
+  padding:30px;
+  border-radius:16px;
+}
+
+.avatar{
+  width:80px;height:80px;
+  border-radius:50%;
+  background:#b22222;
+  color:#fff;
+  font-size:28px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.section-title{
+  margin:40px 0 20px;
+  font-size:26px;
+  border-bottom:3px solid #b22222;
+  display:inline-block;
+}
+
+.booking-card{
+  background:#fff;
+  border-radius:16px;
+  overflow:hidden;
+  box-shadow:0 10px 30px rgba(0,0,0,0.08);
+  text-align:center;
+  min-width:180px;
+  max-width:220px;
+  margin-bottom:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:0;
+}
+
+.booking-card img{
+  width:100%;
+  height:180px;
+  object-fit:cover;
+  display:block;
+  border-radius:16px 16px 0 0;
+}
+
+.status{margin-top:8px;font-weight:600;color:green}
+
+.sell-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(140px, 1fr));
+  gap:20px;
+  margin-top:20px;
+}
+
+.sell-item-card{
+  background:#fff;
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:0 5px 15px rgba(0,0,0,.08);
+  text-align:center;
+}
+
+.sell-item-card img{
+  width:100%;
+  height:140px;
+  object-fit:cover;
+  display:block;
+}
+
+.sell-item-status{
+  padding:10px 8px;
+  font-size:12px;
+  font-weight:600;
+  color:#b22222;
+  background:#fff9f9;
+}
+
+.empty-state{
+  text-align:center;
+  background:#fff;
+  padding:50px;
+  border-radius:12px;
+}
+
+.login-prompt{text-align:center;padding:100px}
+
+/* ================= FOOTER ================= */
+footer{
+  background:#111;
+  color:#aaa;
+  padding:40px;
+  text-align:center;
+  margin-top:80px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="navbar">
+  <div class="nav-left">
+    <a href="../../index.html" class="logo-container">
+      <img src="../../assets/images/logo.jpg" class="logo-img">
+      <span class="site-name">STITCHORA</span>
+    </a>
+  </div>
+  <div class="nav-center">
+    <nav class="nav-links">
+      <a href="../../index.html">Home</a>
+      <a href="../categories/men.html">Men</a>
+      <a href="../categories/women.html">Women</a>
+      <a href="../categories/couple.html">Couple</a>
+      <a href="../info/about.html">About Us</a>
+      <a href="../info/contact.html">Contact Us</a>
+      <a href="../info/our-work.html">Our Work</a>
+    </nav>
+    
+  </div>
+  <div class="nav-right">
+    <a href="../user/cart.html" class="cart-icon">
+      <i class="fas fa-shopping-cart"></i>
+      <span id="cartCount" class="cart-count">0</span>
+    </a>
+    <a href="profile.html" class="auth-btn" id="profileBtn" style="display:none">Profile</a>
+    <a href="../auth/login.html" class="auth-btn" id="loginBtn">Login</a>
+    <a href="../auth/register.html" class="auth-btn" id="registerBtn">Register</a>
+    <a href="#" class="auth-btn" id="logoutBtn" style="display:none" onclick="logout()">Logout</a>
+  </div>
+</header>
+
+<!-- ================= CONTENT ================= -->
+<div class="container">
+
+  <div class="login-prompt" id="loginPrompt">
+    <h2>Please login to view your profile</h2>
+    <a href="../auth/login.html" class="auth-btn">Login Now</a>
+  </div>
+
+  <div id="profileContent" style="display:none">
+
+    <div class="profile-header">
+      <div class="avatar" id="avatarInitial">U</div>
+      <div>
+        <h2 id="userName">User</h2>
+        <p id="userEmail"></p>
+      </div>
+    </div>
+
+    <h2 class="section-title">My Rentals</h2>
+    <div id="bookingsContainer"></div>
+
+    <h2 class="section-title">My Sell Listings</h2>
+    <div id="sellContainer"></div>
+
+  </div>
+</div>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  © 2026 Stitchora. All rights reserved.
+</footer>
+
+<script>
+function handleCartClick(e){
+  e.preventDefault();
+  const user = localStorage.getItem('user');
+  if(!user){
+    alert('Please login first');
+    window.location.href='../auth/login.html';
+    return;
+  }
+  window.location.href='cart.html';
+}
+
+function updateCartCount(){
+  const cart = JSON.parse(localStorage.getItem('cart')||'[]');
+  document.getElementById('cartCount').innerText = cart.length;
+}
+
+function checkAuth(){
+  const user = localStorage.getItem('user');
+
+  if(!user){
+    loginBtn.style.display='inline-block';
+    registerBtn.style.display='inline-block';
+    logoutBtn.style.display='none';
+    profileBtn.style.display='none';
+    loginPrompt.style.display='block';
+    profileContent.style.display='none';
+    return;
+  }
+
+  const userData = JSON.parse(user);
+  loginBtn.style.display='none';
+  registerBtn.style.display='none';
+  logoutBtn.style.display='inline-block';
+  profileBtn.style.display='inline-block';
+  loginPrompt.style.display='none';
+  profileContent.style.display='block';
+
+  userName.innerText = userData.name || 'User';
+  userEmail.innerText = userData.email || '';
+  avatarInitial.innerText = (userData.name||'U')[0].toUpperCase();
+
+  loadBookings(userData.email);
+  loadSellItems(userData.email);
+}
+
+function logout(){
+  localStorage.removeItem('user');
+  window.location.href='../../index.html';
+}
+
+async function loadBookings(email){
+  const res = await fetch('/api/bookings/');
+  const bookings = await res.json();
+  const userBookings = bookings.filter(b => b.email === email);
+
+  const c = document.getElementById('bookingsContainer');
+  if(!userBookings.length){
+    c.innerHTML=`<div class="empty-state">No rentals yet</div>`;
+    return;
+  }
+
+  c.innerHTML = userBookings.map(b=>`
+    <div class="booking-card">
+      <img src="${b.product_image_url || 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400'}" alt="${b.product_name || ''}" onerror="this.src='https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400'">
+      <div style="padding:16px 12px;">
+        <div style="font-weight:600;font-size:16px;margin-bottom:8px;">${b.product_name || b.productName || ''}</div>
+        <div style="font-size:14px;color:#666;margin-bottom:10px;">Rental: ${b.rental_date || b.fromDate || ''} → ${b.return_date || b.toDate || ''}</div>
+      </div>
+      <div class="sell-item-status" style="border-radius:0 0 16px 16px;">${b.status ? b.status.charAt(0).toUpperCase() + b.status.slice(1) : 'Confirmed'}</div>
+    </div>
+  `).join('');
+}
+
+async function loadSellItems(email){
+  const res = await fetch('/api/sell-items/');
+  const items = await res.json();
+
+  const c = document.getElementById('sellContainer');
+  if(!items.length){
+    c.innerHTML=`<div class="empty-state">No sell listings yet</div>`;
+    return;
+  }
+
+  c.innerHTML = `<div class="sell-grid">${items.map(i=>`
+    <div class="sell-item-card">
+      ${i.image_url ? `<img src="${i.image_url}" alt="${i.item_name}">` : '<div style="width:100%;height:140px;background:#eee;display:flex;align-items:center;justify-content:center;">No Image</div>'}
+      <div class="sell-item-status">Under Review</div>
+    </div>
+  `).join('')}</div>`;
+}
+
+updateCartCount();
+checkAuth();
+</script>
+
+</body>
+</html>

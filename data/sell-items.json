@@ -1,0 +1,38 @@
+[
+  {
+    "id": 1768303580632,
+    "sellerName": "Shivraj Vinayak Darekar",
+    "sellerEmail": "darekar1411@gmail.com",
+    "sellerPhone": "09834814644",
+    "category": "men-traditional",
+    "itemName": "demo",
+    "brand": "demo",
+    "description": "asd",
+    "size": "M",
+    "condition": "new",
+    "originalPrice": 1000,
+    "askingPrice": 1000,
+    "pickupAddress": "p",
+    "img": "https://images.unsplash.com/photo-1617127365659-c47fa864d8bc?w=400&auto=format&fit=crop&q=60",
+    "status": "approved",
+    "submittedAt": "2026-01-13T11:26:20.632Z"
+  },
+  {
+    "id": 1768928494823,
+    "sellerName": "Siddhi Gade",
+    "sellerEmail": "gadesiddhi43@gmail.com",
+    "sellerPhone": "07498693361",
+    "category": "men-formal",
+    "itemName": "saree",
+    "brand": "",
+    "description": "pink",
+    "size": "M",
+    "condition": "new",
+    "originalPrice": "1000",
+    "askingPrice": "1199",
+    "pickupAddress": "Pune ,Maharashtra",
+    "img": "https://images.unsplash.com/photo-1617127365659-c47fa864d8bc?w=400&auto=format&fit=crop&q=60",
+    "status": "approved",
+    "submittedAt": "2026-01-20T22:31:34.823185"
+  }
+]

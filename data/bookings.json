@@ -1,0 +1,38 @@
+[
+  {
+    "id": 1768895875531,
+    "outfitName": "Armani Outfit",
+    "price": 1499,
+    "img": "../../assets/images/rent1.jpg",
+    "customerName": "Shivraj Vinayak Darekar",
+    "customerEmail": "darekar1411@gmail.com",
+    "address": "Shanti Landmark , near studious girls hostel , Kondhawa",
+    "fromDate": "2026-01-20",
+    "toDate": "2026-01-23",
+    "totalPrice": 5996
+  },
+  {
+    "id": 1768898667150,
+    "outfitName": "Sherwani",
+    "price": 1099,
+    "img": "../../assets/images/rent2.jpg",
+    "customerName": "Shivraj Vinayak Darekar",
+    "customerEmail": "darekar1411@gmail.com",
+    "address": "Shanti Landmark , near studious girls hostel , Kondhawa",
+    "fromDate": "2026-01-20",
+    "toDate": "2026-01-22",
+    "totalPrice": 3297
+  },
+  {
+    "id": 1768928429598,
+    "outfitName": "Midnight Saree",
+    "price": 999,
+    "img": "../../assets/images/women2.jpg",
+    "customerName": "Siddhi Gade",
+    "customerEmail": "gadesiddhi43@gmail.com",
+    "address": "Pune ,Maharashtra",
+    "fromDate": "2026-01-21",
+    "toDate": "2026-01-23",
+    "totalPrice": 2997
+  }
+]

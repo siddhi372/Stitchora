@@ -1,0 +1,189 @@
+/* COMMON STYLES FOR ALL PAGES */
+html { scroll-behavior: smooth; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: #faf8f5;
+  color: #333;
+  font-family: 'Poppins', sans-serif;
+  overflow-x: hidden;
+}
+
+/* ================= NAVBAR ================= */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 50px;
+  background: linear-gradient(135deg, #fdfcfb 0%, #e2d1c3 100%);
+  border-bottom: 1px solid rgba(139,44,44,0.1);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+}
+
+.nav-left { display: flex; align-items: center; gap: 10px; }
+.logo-img { height: 55px; width: auto; transition: transform 0.3s ease; }
+.logo-img:hover { transform: scale(1.05); }
+
+.nav-center { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+
+.nav-links a {
+  margin: 0 16px;
+  text-decoration: none;
+  color: #444;
+  font-size: 15px;
+  font-weight: 500;
+  padding-bottom: 6px;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #8b2c2c, #ff6b6b);
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+.nav-links a:hover { color: #8b2c2c; }
+.nav-links a.active { font-weight: 600; color: #8b2c2c; }
+
+.search-bar {
+  width: 500px;
+  padding: 12px 24px;
+  border-radius: 50px;
+  border: 2px solid #e0d5c8;
+  font-size: 14px;
+  background: rgba(255,255,255,0.9);
+  transition: all 0.3s ease;
+  font-family: 'Poppins', sans-serif;
+}
+
+.search-bar:focus {
+  outline: none;
+  border-color: #8b2c2c;
+  box-shadow: 0 0 20px rgba(139,44,44,0.15);
+}
+
+.nav-right { display: flex; align-items: center; gap: 16px; }
+
+.auth-btn {
+  padding: 10px 26px;
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 500;
+  border: 2px solid #8b2c2c;
+  color: #8b2c2c;
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  font-family: 'Poppins', sans-serif;
+}
+
+.auth-btn:hover {
+  background: linear-gradient(135deg, #8b2c2c, #c9302c);
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 20px rgba(139,44,44,0.3);
+}
+
+/* ================= FOOTER ================= */
+footer {
+  background: linear-gradient(135deg, #111 0%, #1a1a1a 100%);
+  color: #fff;
+  padding: 80px 60px 40px;
+  margin-top: 80px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 50px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.footer-brand h4 {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+  margin-bottom: 20px;
+  background: linear-gradient(135deg, #ff6b6b, #ffd93d);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.footer-brand p { font-size: 15px; color: #999; line-height: 1.8; margin-bottom: 25px; }
+
+.social-icons { display: flex; gap: 15px; }
+
+.social-icons a {
+  width: 45px;
+  height: 45px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.social-icons a:hover { background: #8b2c2c; transform: translateY(-5px); }
+.social-icons a i { font-size: 18px; color: #fff; }
+
+footer h5 {
+  margin-bottom: 25px;
+  font-size: 18px;
+  font-weight: 600;
+  position: relative;
+  padding-bottom: 12px;
+}
+
+footer h5::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 40px;
+  height: 2px;
+  background: #8b2c2c;
+}
+
+footer a {
+  color: #999;
+  text-decoration: none;
+  display: block;
+  margin-bottom: 12px;
+  font-size: 15px;
+  transition: all 0.3s ease;
+}
+
+footer a:hover { color: #fff; padding-left: 8px; }
+footer p { font-size: 15px; color: #999; line-height: 1.8; }
+
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.1);
+  margin-top: 50px;
+  padding-top: 30px;
+  text-align: center;
+  font-size: 14px;
+  color: #666;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 768px) {
+  .navbar { padding: 12px 20px; flex-direction: column; gap: 15px; }
+  .nav-center { order: 3; }
+  .search-bar { width: 280px; }
+  .footer-grid { grid-template-columns: 1fr; text-align: center; }
+  .social-icons { justify-content: center; }
+}

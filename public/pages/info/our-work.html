@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Work | Stitchora</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+html { scroll-behavior: smooth; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: #faf8f5;
+  color: #333;
+  font-family: 'Poppins', sans-serif;
+  overflow-x: hidden;
+}
+
+/* NAVBAR */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 50px;
+  background: linear-gradient(135deg, #fdfcfb 0%, #e2d1c3 100%);
+  border-bottom: 1px solid rgba(139,44,44,0.1);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+}
+
+.nav-left { display: flex; align-items: center; gap: 10px; }
+.logo-container{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  text-decoration:none;
+}
+.logo-img {
+  height: 100px;      /* increase/decrease as needed */
+  width: auto;       /* keeps aspect ratio */
+ transition: transform 0.3s ease; }
+.logo-img:hover { transform: scale(1.05); }
+
+.site-name{
+  font-family:'Playfair Display', serif;
+  font-size:28px;
+  font-weight:700;
+  letter-spacing:2px;
+  color:#8b2c2c;
+}
+
+.nav-center { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+
+.nav-links a {
+  margin: 0 16px;
+  text-decoration: none;
+  color: #444;
+  font-size: 15px;
+  font-weight: 500;
+  padding-bottom: 6px;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #8b2c2c, #ff6b6b);
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+.nav-links a:hover { color: #8b2c2c; }
+.nav-links a.active { font-weight: 600; color: #8b2c2c; }
+
+.search-bar {
+  width: 700px;
+  padding: 12px 24px;
+  border-radius: 50px;
+  border: 2px solid #e0d5c8;
+  font-size: 14px;
+  background: rgba(255,255,255,0.9);
+  transition: all 0.3s ease;
+  font-family: 'Poppins', sans-serif;
+}
+
+.search-bar:focus {
+  outline: none;
+  border-color: #8b2c2c;
+  box-shadow: 0 0 20px rgba(139,44,44,0.15);
+}
+
+.nav-right { display: flex; align-items: center; gap: 16px; }
+
+.cart-icon {
+  position: relative;
+  font-size: 24px;
+  text-decoration: none;
+  color: #333;
+  margin-right: 10px;
+}
+
+.cart-count {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background: linear-gradient(135deg, #8b2c2c, #c9302c);
+  color: #fff;
+  font-size: 11px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.auth-btn {
+  padding: 10px 26px;
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 500;
+  border: 2px solid #8b2c2c;
+  color: #8b2c2c;
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  font-family: 'Poppins', sans-serif;
+}
+
+.auth-btn:hover {
+  background: linear-gradient(135deg, #8b2c2c, #c9302c);
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 20px rgba(139,44,44,0.3);
+}
+
+
+/* HERO */
+.hero {
+  height: 85vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.3);
+  z-index: 0;
+}
+
+.hero > div {
+  position: relative;
+  z-index: 1;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 60px;
+  margin-bottom: 15px;
+  text-shadow: 2px 4px 15px rgba(0,0,0,0.3);
+}
+
+.hero p {
+  font-size: 22px;
+  opacity: 0.95;
+  max-width: 650px;
+}
+
+/* CONTENT */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 80px 40px;
+}
+
+
+/* FILTER TABS */
+.filter-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 50px;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  padding: 14px 35px;
+  border: 2px solid #8b2c2c;
+  background: transparent;
+  color: #8b2c2c;
+  border-radius: 30px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+  background: #8b2c2c;
+  color: #fff;
+}
+
+/* GALLERY GRID */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.gallery-item {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+  cursor: pointer;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 350px;
+  object-fit: cover;
+  transition: transform 0.5s;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.1);
+}
+
+.gallery-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(transparent, rgba(0,0,0,0.8));
+  padding: 30px 20px 20px;
+  color: #fff;
+  transform: translateY(100%);
+  transition: transform 0.3s;
+}
+
+.gallery-item:hover .gallery-overlay {
+  transform: translateY(0);
+}
+
+.gallery-overlay h3 {
+  font-size: 18px;
+  margin-bottom: 5px;
+}
+
+.gallery-overlay p {
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+.gallery-overlay .category {
+  display: inline-block;
+  background: #b22222;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+/* TESTIMONIALS */
+.testimonials {
+  margin-top: 80px;
+}
+
+.testimonials h2 {
+  font-size: 32px;
+  text-align: center;
+  margin-bottom: 40px;
+  color: #333;
+}
+
+.testimonial-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.testimonial-card {
+  background: #fff;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+}
+
+.testimonial-card .quote {
+  font-size: 48px;
+  color: #b22222;
+  line-height: 1;
+  margin-bottom: 15px;
+}
+
+.testimonial-card p {
+  color: #666;
+  line-height: 1.7;
+  margin-bottom: 20px;
+  font-style: italic;
+}
+
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.testimonial-author img {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.testimonial-author h4 {
+  font-size: 16px;
+  color: #333;
+}
+
+.testimonial-author span {
+  font-size: 13px;
+  color: #888;
+}
+
+.stars {
+  color: #ffc107;
+  margin-top: 5px;
+}
+
+/* CTA */
+.cta-section {
+  margin-top: 80px;
+  background: linear-gradient(135deg, #8b2c2c, #b22222);
+  padding: 60px;
+  border-radius: 16px;
+  text-align: center;
+  color: #fff;
+}
+
+.cta-section h2 {
+  font-size: 32px;
+  margin-bottom: 15px;
+}
+
+.cta-section p {
+  font-size: 18px;
+  opacity: 0.9;
+  margin-bottom: 30px;
+}
+
+.cta-btn {
+  display: inline-block;
+  padding: 15px 40px;
+  background: #fff;
+  color: #8b2c2c;
+  text-decoration: none;
+  border-radius: 30px;
+  font-size: 16px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.cta-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+/* FOOTER */
+.footer {
+  background: #222;
+  color: #fff;
+  text-align: center;
+  padding: 30px;
+  margin-top: 60px;
+}
+
+/* MODAL */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.9);
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal.active {
+  display: flex;
+}
+
+.modal-content {
+  max-width: 800px;
+  max-height: 90vh;
+}
+
+.modal-content img {
+  width: 100%;
+  border-radius: 12px;
+}
+
+.modal-close {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  font-size: 40px;
+  color: #fff;
+  cursor: pointer;
+}
+/* ========== FOOTER ========== */
+footer {
+  background: linear-gradient(135deg, #111 0%, #1a1a1a 100%);
+  color: #fff;
+  padding: 80px 60px 40px;
+  margin-top: 80px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 50px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.footer-brand h4 {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+  margin-bottom: 20px;
+  background: linear-gradient(135deg, #ff6b6b, #ffd93d);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.footer-brand p {
+  font-size: 15px;
+  color: #999;
+  line-height: 1.8;
+  margin-bottom: 25px;
+}
+
+.social-icons {
+  display: flex;
+  gap: 15px;
+}
+
+.social-icons a {
+  width: 45px;
+  height: 45px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.social-icons a:hover {
+  background: #8b2c2c;
+  transform: translateY(-5px);
+}
+
+.social-icons a i {
+  font-size: 18px;
+  color: #fff;
+}
+
+footer h5 {
+  margin-bottom: 25px;
+  font-size: 18px;
+  font-weight: 600;
+  position: relative;
+  padding-bottom: 12px;
+}
+
+footer h5::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 40px;
+  height: 2px;
+  background: #8b2c2c;
+}
+
+footer a {
+  color: #999;
+  text-decoration: none;
+  display: block;
+  margin-bottom: 12px;
+  font-size: 15px;
+  transition: all 0.3s ease;
+}
+
+footer a:hover {
+  color: #fff;
+  padding-left: 8px;
+}
+
+footer p {
+  font-size: 15px;
+  color: #999;
+  line-height: 1.8;
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.1);
+  margin-top: 50px;
+  padding-top: 30px;
+  text-align: center;
+  font-size: 14px;
+  color: #666;
+}
+@media(max-width:900px){
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .testimonial-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media(max-width:600px){
+  .nav-links {
+    display: none;
+  }
+  .hero h1 {
+    font-size: 32px;
+  }
+  .stats {
+    grid-template-columns: 1fr;
+  }
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+  .filter-tabs {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+  <div class="nav-left">
+  <a href="../../index.html" class="logo-container">
+    <img src="../../assets/images/logo.jpg" class="logo-img">
+    <span class="site-name">STITCHORA</span>
+  </a>
+</div>
+  <div class="nav-center">
+  <nav class="nav-links">
+    <a href="../../index.html">Home</a>
+    <a href="../categories/men.html">Men</a>
+    <a href="../categories/women.html">Women</a>
+    <a href="../categories/couple.html">Couple</a>
+    <a href="about.html">About Us</a>
+    <a href="contact.html">Contact Us</a>
+    <a href="our-work.html" class="active">Our Work</a>
+  </nav>
+
+  <!-- SEARCH BAR -->
+  <input
+    type="text"
+    class="search-bar"
+    placeholder="🔍 Search for styles, fabrics, designs..."
+  >
+</div>
+
+  </div>
+  <div class="nav-right">
+    <a href="../user/cart.html" class="cart-icon">
+      <i class="fas fa-shopping-cart"></i>
+      <span id="cartCount" class="cart-count">0</span>
+    </a>
+    <a href="../user/profile.html" class="auth-btn" id="profileBtn" style="display:none">Profile</a>
+    <a href="../auth/login.html" class="auth-btn" id="loginBtn">Login</a>
+    <a href="../auth/register.html" class="auth-btn" id="registerBtn">Register</a>
+    <a href="#" class="auth-btn" id="logoutBtn" style="display:none" onclick="logout()">Logout</a>
+  </div>
+</header>
+
+<script>
+function updateCartCount(){
+  const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+  document.getElementById('cartCount').innerText = cart.length;
+}
+function checkAuth(){
+  const user = localStorage.getItem('user');
+  if(user){
+    document.getElementById('loginBtn').style.display='none';
+    document.getElementById('registerBtn').style.display='none';
+    document.getElementById('logoutBtn').style.display='inline-block';
+    document.getElementById('profileBtn').style.display='inline-block';
+  }
+}
+function logout(){
+  localStorage.removeItem('user');
+  location.reload();
+}
+updateCartCount();
+checkAuth();
+</script>
+
+<!-- HERO -->
+<section class="hero">
+  <video autoplay muted loop>
+    <source src="../../assets/images/sewing.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+  <div>
+</section>
+
+<!-- MAIN CONTENT -->
+<div class="container">
+
+  
+
+  <!-- FILTER TABS -->
+  <div class="filter-tabs">
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="men">Men</button>
+    <button class="filter-btn" data-filter="women">Women</button>
+    <button class="filter-btn" data-filter="couple">Couple</button>
+    <button class="filter-btn" data-filter="wedding">Wedding</button>
+  </div>
+
+  <!-- GALLERY GRID -->
+  <div class="gallery-grid">
+    <div class="gallery-item" data-category="men">
+      <img src="../../assets/images/rent3.jpg" alt="Ivory Prince Coat">
+      <div class="gallery-overlay">
+        <h3>Royal Coat</h3>
+        <p>Custom stitched with gold embroidery</p>
+        <span class="category">Men</span>
+      </div>
+    </div>
+    
+    <div class="gallery-item" data-category="women">
+      <img src="../../assets/images/women1.jpg" alt="Lehenga">
+      <div class="gallery-overlay">
+        <h3>Crimson Lehenga</h3>
+        <p>Handcrafted with intricate detailing</p>
+        <span class="category">Women</span>
+      </div>
+    </div>
+    
+    <div class="gallery-item" data-category="couple wedding">
+      <img src="../../assets/images/couple13.jpg" alt="Couple">
+      <div class="gallery-overlay">
+        <h3>Wedding Ensemble</h3>
+        <p>Coordinated couple outfits</p>
+        <span class="category">Couple</span>
+      </div>
+    </div>
+    
+    <div class="gallery-item" data-category="men">
+      <img src="../../assets/images/rent12.jpg" alt="Suit">
+      <div class="gallery-overlay">
+        <h3>Business Suit</h3>
+        <p>Tailored to perfection</p>
+        <span class="category">Men</span>
+      </div>
+    </div>
+    
+    <div class="gallery-item" data-category="women">
+      <img src="../../assets/images/women10.jpg" alt="Gown">
+      <div class="gallery-overlay">
+        <h3>Evening Gown</h3>
+        <p>Elegant designer piece</p>
+        <span class="category">Women</span>
+      </div>
+    </div>
+    
+    <div class="gallery-item" data-category="wedding women">
+      <img src="../../assets/images/women2.jpg" alt="Saree">
+      <div class="gallery-overlay">
+        <h3>Designer Saree</h3>
+        <p>Traditional with modern touch</p>
+        <span class="category">Women</span>
+      </div>
+    </div>
+    
+    <div class="gallery-item" data-category="men wedding">
+      <img src="../../assets/images/rent6.jpg" alt="Kurta">
+      <div class="gallery-overlay">
+        <h3>Designer Kurta Set</h3>
+        <p>Festive collection</p>
+        <span class="category">Men</span>
+      </div>
+    </div>
+    
+    <div class="gallery-item" data-category="women">
+      <img src="../../assets/images/women14.jpg" alt="Anarkali">
+      <div class="gallery-overlay">
+        <h3>Anarkali Suit</h3>
+        <p>Floor-length elegance</p>
+        <span class="category">Women</span>
+      </div>
+    </div>
+    
+    <div class="gallery-item" data-category="couple">
+      <img src="../../assets/images/couple20.jpg" alt="Reception">
+      <div class="gallery-overlay">
+        <h3>Reception Attire</h3>
+        <p>Matching couple outfits</p>
+        <span class="category">Couple</span>
+      </div>
+     
+    </div>
+  </div>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials">
+    <h2>What Our Customers Say</h2>
+    <div class="testimonial-grid">
+      <div class="testimonial-card">
+        <div class="quote">"</div>
+        <p>Absolutely stunning work! My wedding sherwani was perfect. The attention to detail and craftsmanship exceeded my expectations.</p>
+        <div class="testimonial-author">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100" alt="Customer">
+          <div>
+            <h4>Arjun Mehta</h4>
+            <span>Mumbai</span>
+            <div class="stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="testimonial-card">
+        <div class="quote">"</div>
+        <p>Rented a beautiful lehenga for my sister's wedding. The quality was amazing and the service was exceptional. Highly recommend!</p>
+        <div class="testimonial-author">
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100" alt="Customer">
+          <div>
+            <h4>Priya Desai</h4>
+            <span>Pune</span>
+            <div class="stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="testimonial-card">
+        <div class="quote">"</div>
+        <p>Got matching outfits for our engagement. Stitchora made us look like royalty. The coordination and colors were perfect!</p>
+        <div class="testimonial-author">
+          <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100" alt="Customer">
+          <div>
+            <h4>Rahul & Neha</h4>
+            <span>Delhi</span>
+            <div class="stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <h2>Ready to Create Your Perfect Outfit?</h2>
+    <p>Let us craft something special for you. Book a consultation today!</p>
+    <a href="contact.html" class="cta-btn">Get Started</a>
+  </section>
+
+</div>
+
+<!-- FOOTER -->
+<footer id="contact">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <h4>Stitchora</h4>
+      <p>Your one-stop destination for premium fashion rentals, custom stitching, and AI-powered styling recommendations.</p>
+      <div class="social-icons">
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+      </div>
+    </div>
+    
+    <div>
+      <h5>Quick Links</h5>
+      <a href="pages/categories/men.html">Men's Collection</a>
+      <a href="pages/categories/women.html">Women's Collection</a>
+      <a href="pages/categories/couple.html">Couple Outfits</a>
+      <a href="pages/services/ai-styling.html">AI Styling</a>
+      <a href="pages/services/sell.html">Sell Your Clothes</a>
+    </div>
+
+    <div>
+      <h5>Company</h5>
+      <a href="pages/info/about.html">About Us</a>
+      <a href="pages/info/our-work.html">Our Work</a>
+      <a href="#">Terms & Conditions</a>
+      <a href="#">Privacy Policy</a>
+    </div>
+
+    <div>
+      <h5>Contact Us</h5>
+      <p><i class="fas fa-map-marker-alt" style="margin-right:8px;color:#8b2c2c;"></i> Pune, India</p>
+      <p><i class="fas fa-envelope" style="margin-right:8px;color:#8b2c2c;"></i> help@stitchora.com</p>
+      <p><i class="fas fa-phone" style="margin-right:8px;color:#8b2c2c;"></i> +91 9146282005</p>
+    </div>
+  </div>
+  
+  <div class="footer-bottom">
+    <p>© 2026 Stitchora. All rights reserved. Made with ❤️ by Stitchora</p>
+  </div>
+</footer>
+
+<!-- IMAGE MODAL -->
+<div class="modal" id="imageModal">
+  <span class="modal-close" onclick="closeModal()">&times;</span>
+  <div class="modal-content">
+    <img src="" alt="Preview" id="modalImage">
+  </div>
+</div>
+
+<script>
+/* ===== FIXED FILTER LOGIC ===== */
+const filterBtns = document.querySelectorAll('.filter-btn');
+const galleryItems = document.querySelectorAll('.gallery-item');
+
+filterBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+
+    filterBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    const filter = btn.dataset.filter;
+
+    galleryItems.forEach(item => {
+      const categories = item.dataset.category.split(' ');
+
+      if (filter === 'all' || categories.includes(filter)) {
+        item.style.display = 'block';
+      } else {
+        item.style.display = 'none';
+      }
+    });
+
+  });
+});
+</script>
+
+</body>
+</html>

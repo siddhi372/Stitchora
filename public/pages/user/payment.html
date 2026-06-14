@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payment | Stitchora</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+  font-family: 'Poppins', sans-serif;
+  background:#faf8f5;
+  margin:0;
+  padding:0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:100vh;
+}
+
+.payment-container {
+  background:#fff;
+  padding:40px;
+  border-radius:16px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.1);
+  width:350px;
+}
+
+.payment-container h1 {
+  text-align:center;
+  margin-bottom:30px;
+  font-family:'Playfair Display', serif;
+}
+
+.payment-container label {
+  display:block;
+  margin-top:15px;
+  font-weight:500;
+}
+
+.payment-container input {
+  width:100%;
+  padding:10px;
+  border-radius:8px;
+  border:1px solid #ddd;
+  margin-top:5px;
+  font-size:14px;
+  box-sizing:border-box;
+}
+
+      for (let item of cart) {
+        const paymentData = {
+          product_name: item.name,
+          rental_date: item.fromDate,
+          return_date: item.toDate,
+          username: user?.username || "",
+          email: user?.email || "",
+          address: checkoutData.address || ""
+        };
+  font-size:16px;
+  font-weight:600;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+}
+
+.pay-btn:hover { background:#8b1a1a; }
+
+.cancel-btn {
+  background:#888;
+  margin-top:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="payment-container">
+  <h1>Payment</h1>
+
+  <label>Card Number</label>
+  <input type="text" id="cardNumber" maxlength="19" placeholder="1234 5678 9012 3456">
+
+  <label>Expiry Date</label>
+  <input type="text" id="expiryDate" maxlength="5" placeholder="MM/YY">
+
+  <label>CVV</label>
+  <input type="password" id="cvv" maxlength="3" placeholder="123">
+
+ <button id="payNowBtn" type="button" class="pay-btn">Pay Now</button>
+
+  
+  <button class="pay-btn cancel-btn" onclick="window.location.href='/index.html'">Cancel Payment</button>
+</div>
+
+<script>
+// Helper function to get cookie by name
+function getCookie(name) {
+  let cookieValue = null;
+  if (document.cookie && document.cookie !== '') {
+    const cookies = document.cookie.split(';');
+    for (let i = 0; i < cookies.length; i++) {
+      const cookie = cookies[i].trim();
+      if (cookie.substring(0, name.length + 1) === (name + '=')) {
+        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+        break;
+      }
+    }
+  }
+  return cookieValue;
+}
+
+let isProcessing = false;
+
+async function handlePayment() {
+  // Prevent multiple submissions
+  if (isProcessing) {
+    return;
+  }
+  isProcessing = true;
+
+  try {
+    let checkoutData = JSON.parse(sessionStorage.getItem('checkoutData'));
+
+    console.log('Raw Checkout Data:', checkoutData);
+
+    if (!checkoutData) {
+      alert('No checkout data found');
+      isProcessing = false;
+      return;
+    }
+
+    const cart = checkoutData.cart || [];
+    const user = checkoutData.user || JSON.parse(localStorage.getItem('user'));
+
+    if (!cart || cart.length === 0) {
+      alert('Cart is empty');
+      isProcessing = false;
+      return;
+    }
+
+    const csrfToken = getCookie('csrftoken');
+    console.log('CSRF Token:', csrfToken);
+
+    // Send booking for each item in cart
+    for (let item of cart) {
+
+      const paymentData = {
+  product_name: item.name,
+  rental_date: item.fromDate,
+  return_date: item.toDate,
+  username: user?.username || "",
+  email: user?.email || "",
+  address: checkoutData.address || ""
+};
+
+      console.log('Payment Data for item:', paymentData);
+
+      const response = await fetch('http://127.0.0.1:8000/api/book/', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-CSRFToken': csrfToken
+        },
+        body: JSON.stringify(paymentData),
+        credentials: 'include'
+      });
+
+      console.log('Response status:', response.status);
+
+      if (!response.ok) {
+        const errorText = await response.text();
+        console.error('Backend error:', errorText);
+        alert('Payment failed: ' + errorText);
+        isProcessing = false;
+        return;
+      }
+
+      const result = await response.json();
+      console.log('Booking success:', result);
+    }
+
+    // Clear data immediately after success
+    localStorage.removeItem('cart');
+    sessionStorage.removeItem('checkoutData');
+
+    alert('Payment successful!');
+    
+    // Redirect immediately
+    window.location.href = './order-success.html';
+
+  } catch (err) {
+    console.error('Payment error:', err);
+    alert('Error: ' + err.message);
+    isProcessing = false;
+  }
+}
+
+/* CONNECT BUTTON */
+document.getElementById('payNowBtn').addEventListener('click', handlePayment);
+</script>
+
+</body>
+</html>

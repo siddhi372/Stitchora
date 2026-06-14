@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Styling | Stitchora</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:#f4f4f4;font-family: 'Poppins', sans-serif;}
+h1, h2, h3, h4, h5, h6 { font-family: 'Playfair Display', serif; }
+
+/* NAVBAR */
+.navbar { display: flex; align-items: center; justify-content: space-between; padding: 16px 50px; background: linear-gradient(135deg, #fdfcfb 0%, #e2d1c3 100%); border-bottom: 1px solid rgba(139,44,44,0.1); position: sticky; top: 0; z-index: 1000; backdrop-filter: blur(10px); box-shadow: 0 2px 20px rgba(0,0,0,0.05);}
+.nav-left { display: flex; align-items: center; gap: 10px; }
+.logo-container { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.logo-img { height: 50px; width: auto; transition: transform 0.3s ease; }
+.logo-img:hover { transform: scale(1.05); }
+.site-name { font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 700; letter-spacing: 2px; color: #8b2c2c; }
+.nav-center { display: flex; flex-direction: column; align-items: center; gap: 14px; flex: 1; margin: 0 30px; }
+.nav-links { display: flex; gap: 0; }
+.nav-links a { margin: 0 16px; text-decoration: none; color: #444; font-size: 15px; transition: 0.3s; }
+.nav-links a:hover { color: #8b2c2c; }
+.search-bar { padding: 10px 15px; border: 2px solid #e0d5c7; border-radius: 25px; background: #fff; font-size: 14px; width: 280px; }
+.search-bar:focus { outline: none; border-color: #8b2c2c; }
+.nav-right { display: flex; gap: 12px; align-items: center; }
+.auth-btn { padding: 10px 22px; border-radius: 25px; text-decoration: none; border: 2px solid #8b2c2c; color: #8b2c2c; transition: 0.3s; font-size: 14px; font-weight: 500; }
+.auth-btn:hover { background: #8b2c2c; color: #fff; }
+.cart-icon { position: relative; font-size: 20px; text-decoration: none; color: #333; margin-right: 10px; cursor: pointer; transition: 0.3s; }
+.cart-icon:hover { color: #8b2c2c; }
+.cart-count { position: absolute; top: -8px; right: -8px; background: #b22222; color: #fff; font-size: 12px; width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+
+/* HERO */
+.hero { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); padding: 60px 20px; text-align: center; color: #fff;}
+.hero h1 { font-size: 42px; margin-bottom: 15px;}
+.hero h1 span { background: linear-gradient(90deg, #e94560, #ff6b6b); -webkit-background-clip: text; -webkit-text-fill-color: transparent;}
+.hero p { font-size: 18px; opacity: 0.9; max-width: 600px; margin: 0 auto;}
+
+/* MAIN CONTAINER */
+.container { max-width: 1200px; margin: 0 auto; padding: 40px 20px; }
+
+/* STYLING FORM */
+.styling-section { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+.form-card { background: #fff; padding: 35px; border-radius: 16px; box-shadow: 0 10px 40px rgba(0,0,0,0.1);}
+.form-card h2 { font-size: 24px; margin-bottom: 25px; color: #333; display: flex; align-items: center; gap: 10px;}
+.form-card h2 span { font-size: 28px; }
+label { display: block; margin-top: 18px; font-size: 14px; font-weight: 600; color: #444; }
+select, input { width: 100%; padding: 12px 15px; margin-top: 8px; border: 2px solid #eee; border-radius: 10px; font-size: 14px; transition: border 0.3s;}
+select:focus, input:focus { outline: none; border-color: #e94560; }
+.color-options { display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap;}
+.color-btn { width: 40px; height: 40px; border-radius: 50%; border: 3px solid transparent; cursor: pointer; transition: 0.3s;}
+.color-btn:hover, .color-btn.active { transform: scale(1.1); border-color: #333;}
+.generate-btn { width: 100%; margin-top: 30px; padding: 16px; background: linear-gradient(135deg, #e94560, #ff6b6b); border: none; color: #fff; font-size: 18px; font-weight: 600; border-radius: 10px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; transition: 0.3s;}
+.generate-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(233, 69, 96, 0.4);}
+.generate-btn:disabled { background: #ccc; cursor: not-allowed; transform: none; box-shadow: none;}
+
+/* RESULTS */
+.results-card { background: #fff; padding: 35px; border-radius: 16px; box-shadow: 0 10px 40px rgba(0,0,0,0.1);}
+.results-card h2 { font-size: 24px; margin-bottom: 20px; color: #333; display: flex; align-items: center; gap: 10px;}
+.results-placeholder { text-align: center; padding: 60px 20px; color: #999;}
+.results-placeholder .icon { font-size: 80px; margin-bottom: 20px;}
+.results-placeholder p { font-size: 16px;}
+.loading { text-align: center; padding: 60px 20px;}
+.loading .spinner { width: 60px; height: 60px; border: 4px solid #eee; border-top-color: #e94560; border-radius: 50%; animation: spin 1s linear infinite; margin: 0 auto 20px;}
+@keyframes spin { to { transform: rotate(360deg); } }
+.loading p { color: #666; font-size: 16px; }
+
+/* OUTFIT SUGGESTIONS */
+.suggestions { display: none; }
+.suggestion-card { background: #f8f9fa; border-radius: 12px; padding: 20px; margin-bottom: 20px; border-left: 4px solid #e94560;}
+.suggestion-card h3 { font-size: 18px; color: #333; margin-bottom: 10px; display: flex; align-items: center; gap: 8px;}
+.suggestion-card p { font-size: 14px; color: #666; line-height: 1.6; margin-bottom: 15px;}
+.outfit-items { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 15px;}
+.outfit-item { background: #fff; padding: 8px 15px; border-radius: 20px; font-size: 13px; color: #333; border: 1px solid #ddd;}
+.suggestion-actions { display: flex; gap: 10px;}
+.action-btn { padding: 10px 20px; border-radius: 8px; font-size: 14px; cursor: pointer; text-decoration: none; transition: 0.3s;}
+.action-btn.primary { background: #e94560; color: #fff; border: none;}
+.action-btn.secondary { background: #fff; color: #e94560; border: 2px solid #e94560;}
+.action-btn:hover { transform: translateY(-2px);}
+
+/* STYLE TIPS */
+.style-tips { margin-top: 25px; padding: 20px; background: linear-gradient(135deg, #fff9e6, #fff3cd); border-radius: 12px;}
+.style-tips h4 { font-size: 16px; color: #856404; margin-bottom: 10px; display: flex; align-items: center; gap: 8px;}
+.style-tips ul { list-style: none; padding: 0;}
+.style-tips li { font-size: 14px; color: #666; padding: 5px 0; padding-left: 20px; position: relative;}
+.style-tips li::before { content: "✓"; position: absolute; left: 0; color: #28a745;}
+
+/* RESPONSIVE */
+@media(max-width:900px) { .styling-section { grid-template-columns: 1fr; } }
+@media(max-width:600px) { .nav-links { display: none; } .hero h1 { font-size: 28px; } .form-card, .results-card { padding: 25px; } }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+  <div class="nav-left">
+    <a href="../../index.html" class="logo-container">
+      <img src="../../assets/images/logo.jpg" class="logo-img" alt="Stitchora">
+      <span class="site-name">STITCHORA</span>
+    </a>
+  </div>
+  <div class="nav-center">
+    <nav class="nav-links">
+      <a href="../../index.html">Home</a>
+      <a href="../categories/men.html">Men</a>
+      <a href="../categories/women.html">Women</a>
+      <a href="../categories/couple.html">Couple</a>
+      <a href="../info/about.html">About Us</a>
+      <a href="../info/contact.html">Contact Us</a>
+      <a href="../info/our-work.html">Our Work</a>
+    </nav>
+    <input type="text" class="search-bar" placeholder="🔍 Search for styles, fabrics, designs...">
+  </div>
+  <div class="nav-right" id="authButtons">
+    <a href="../user/cart.html" class="cart-icon">
+      <i class="fas fa-shopping-cart"></i>
+      <span id="cartCount" class="cart-count">0</span>
+    </a>
+    <a href="../user/profile.html" class="auth-btn" id="profileBtn" style="display:none">Profile</a>
+    <a href="../auth/login.html" class="auth-btn" id="loginBtn">Login</a>
+    <a href="../auth/register.html" class="auth-btn" id="registerBtn">Register</a>
+    <a href="#" class="auth-btn" id="logoutBtn" style="display:none" onclick="logout()">Logout</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <h1>✨ <span>AI Styling</span> Assistant</h1>
+  <p>Tell us about your occasion and preferences, and our AI will suggest the perfect outfit combinations for you!</p>
+</section>
+
+<!-- MAIN CONTENT -->
+<div class="container">
+  <div class="styling-section">
+    <!-- FORM -->
+    <div class="form-card">
+      <h2><span>🎨</span> Your Preferences</h2>
+      <form id="stylingForm">
+        <label>Gender</label>
+        <select id="gender" required>
+          <option value="">Select gender</option>
+          <option value="men">Men</option>
+          <option value="women">Women</option>
+          <option value="couple">Couple</option>
+        </select>
+
+        <label>Occasion</label>
+        <select id="occasion" required>
+          <option value="">Select occasion</option>
+          <option value="wedding">Wedding</option>
+          <option value="engagement">Engagement</option>
+          <option value="reception">Reception</option>
+          <option value="sangeet">Sangeet / Mehendi</option>
+          <option value="party">Party / Celebration</option>
+          <option value="festival">Festival</option>
+          <option value="casual">Casual Outing</option>
+          <option value="formal">Formal Event</option>
+          <option value="photoshoot">Pre-Wedding Photoshoot</option>
+        </select>
+
+        <label>Style Preference</label>
+        <select id="style" required>
+          <option value="">Select style</option>
+          <option value="traditional">Traditional / Ethnic</option>
+          <option value="indo-western">Indo-Western</option>
+          <option value="western">Western</option>
+          <option value="fusion">Fusion</option>
+          <option value="royal">Royal / Grand</option>
+          <option value="minimalist">Minimalist / Elegant</option>
+        </select>
+
+        <label>Budget Range</label>
+        <select id="budget" required>
+          <option value="">Select budget</option>
+          <option value="low">Under ₹1,000/day</option>
+          <option value="medium">₹1,000 - ₹2,000/day</option>
+          <option value="high">₹2,000 - ₹3,500/day</option>
+          <option value="premium">₹3,500+/day (Premium)</option>
+        </select>
+
+        <label>Preferred Colors</label>
+        <div class="color-options" id="colorOptions">
+          <div class="color-btn" style="background:#b22222" data-color="red" onclick="selectColor(this)"></div>
+          <div class="color-btn" style="background:#DAA520" data-color="gold" onclick="selectColor(this)"></div>
+          <div class="color-btn" style="background:#000080" data-color="navy" onclick="selectColor(this)"></div>
+          <div class="color-btn" style="background:#228B22" data-color="green" onclick="selectColor(this)"></div>
+          <div class="color-btn" style="background:#800020" data-color="maroon" onclick="selectColor(this)"></div>
+          <div class="color-btn" style="background:#FFB6C1" data-color="pink" onclick="selectColor(this)"></div>
+          <div class="color-btn" style="background:#FFFFF0" data-color="ivory" onclick="selectColor(this)"></div>
+          <div class="color-btn" style="background:#4169E1" data-color="blue" onclick="selectColor(this)"></div>
+          <div class="color-btn" style="background:#800080" data-color="purple" onclick="selectColor(this)"></div>
+          <div class="color-btn" style="background:#FFA500" data-color="orange" onclick="selectColor(this)"></div>
+        </div>
+
+        <label>Body Type (Optional)</label>
+        <select id="bodyType">
+          <option value="">Select body type</option>
+          <option value="slim">Slim / Athletic</option>
+          <option value="average">Average</option>
+          <option value="muscular">Muscular / Broad</option>
+          <option value="plus">Plus Size</option>
+        </select>
+
+        <button type="submit" class="generate-btn" id="generateBtn">
+          <span>✨</span> Generate Outfit Suggestions
+        </button>
+      </form>
+    </div>
+
+    <!-- RESULTS -->
+    <div class="results-card">
+      <h2><span>👗</span> Your Personalized Suggestions</h2>
+      <div class="results-placeholder" id="placeholder">
+        <div class="icon">🪄</div>
+        <p>Fill in your preferences and click generate<br>to get personalized outfit suggestions!</p>
+      </div>
+      <div class="loading" id="loading" style="display:none">
+        <div class="spinner"></div>
+        <p>AI is analyzing your preferences...</p>
+      </div>
+      <div class="suggestions" id="suggestions"></div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+// All products array
+const allProducts = [
+  { "id": 1, "name": "Armani Outfit", "price": 1499, "img": "../../assets/images/rent1.jpg", "gender": "men", "category": "suit", "style": "formal", "color": "black", "occasions": ["party", "wedding", "formal"] },
+  { "id": 2, "name": "Sherwani", "price": 1099, "img": "../../assets/images/rent2.jpg", "gender": "men", "category": "sherwani", "style": "traditional", "color": "gold", "occasions": ["wedding", "engagement", "festive"] },
+  { "id": 3, "name": "Ivory Prince Coat", "price": 699, "img": "../../assets/images/rent3.jpg", "gender": "men", "category": "coat", "style": "traditional", "color": "ivory", "occasions": ["wedding", "formal", "party"] },
+  { "id": 4, "name": "Silk Embroidery Kurta", "price": 999, "img": "../../assets/images/rent4.jpg", "gender": "men", "category": "kurta", "style": "traditional", "color": "blue", "occasions": ["festive", "casual", "puja"] },
+  { "id": 5, "name": "Ice Blue Sherwani", "price": 1599, "img": "../../assets/images/rent5.jpg", "gender": "men", "category": "sherwani", "style": "traditional", "color": "blue", "occasions": ["wedding", "engagement", "reception"] },
+  { "id": 6, "name": "Sherwani Set", "price": 1399, "img": "../../assets/images/rent6.jpg", "gender": "men", "category": "sherwani", "style": "traditional", "color": "black", "occasions": ["wedding", "engagement", "formal"] },
+  { "id": 7, "name": "Printed Jacket", "price": 699, "img": "../../assets/images/rent7.jpg", "gender": "men", "category": "jacket", "style": "casual", "color": "multicolor", "occasions": ["party", "casual", "festive"] },
+  { "id": 8, "name": "Three Piece Suit", "price": 999, "img": "../../assets/images/rent8.jpg", "gender": "men", "category": "suit", "style": "formal", "color": "grey", "occasions": ["formal", "party", "wedding"] },
+  { "id": 9, "name": "Pathani Suit", "price": 999, "img": "../../assets/images/rent9.jpg", "gender": "men", "category": "pathani", "style": "traditional", "color": "white", "occasions": ["festive", "casual", "religious"] },
+  { "id": 10, "name": "Floral Kurta", "price": 699, "img": "../../assets/images/rent10.jpg", "gender": "men", "category": "kurta", "style": "casual", "color": "multicolor", "occasions": ["casual", "festive", "mehendi"] },
+  { "id": 11, "name": "Kurta Set", "price": 899, "img": "../../assets/images/rent11.jpg", "gender": "men", "category": "kurta", "style": "traditional", "color": "beige", "occasions": ["festive", "wedding", "puja"] },
+  { "id": 12, "name": "Crimson Lehenga", "price": 1499, "img": "../../assets/images/women1.jpg", "gender": "women", "category": "lehenga", "style": "traditional", "color": "red", "occasions": ["wedding", "engagement", "sangeet"] },
+  { "id": 13, "name": "Midnight Saree", "price": 999, "img": "../../assets/images/women2.jpg", "gender": "women", "category": "saree", "style": "traditional", "color": "navy", "occasions": ["party", "formal", "festive"] },
+  { "id": 14, "name": "Rose Blush Gown", "price": 1299, "img": "../../assets/images/women3.jpg", "gender": "women", "category": "gown", "style": "western", "color": "pink", "occasions": ["party", "reception", "cocktail"] },
+  { "id": 15, "name": "Ivory Sharara Set", "price": 899, "img": "../../assets/images/women4.jpg", "gender": "women", "category": "sharara", "style": "traditional", "color": "ivory", "occasions": ["festive", "mehendi", "sangeet"] },
+  { "id": 16, "name": "Mint Pastel Anarkali", "price": 1499, "img": "../../assets/images/women5.jpg", "gender": "women", "category": "anarkali", "style": "traditional", "color": "mint", "occasions": ["festive", "engagement", "party"] },
+  { "id": 17, "name": "Floral Fusion Set", "price": 1399, "img": "../../assets/images/women6.jpg", "gender": "women", "category": "fusion", "style": "indo-western", "color": "multicolor", "occasions": ["party", "casual", "festive"] },
+  { "id": 18, "name": "Olive Green Lehenga", "price": 1999, "img": "../../assets/images/women7.jpg", "gender": "women", "category": "lehenga", "style": "traditional", "color": "green", "occasions": ["wedding", "mehendi", "sangeet"] },
+  { "id": 19, "name": "Royal Blue Saree", "price": 1099, "img": "../../assets/images/women8.jpg", "gender": "women", "category": "saree", "style": "traditional", "color": "blue", "occasions": ["wedding", "festive", "party"] },
+  { "id": 20, "name": "Sapphire Evening Gown", "price": 1199, "img": "../../assets/images/women9.jpg", "gender": "women", "category": "gown", "style": "western", "color": "blue", "occasions": ["party", "cocktail", "reception"] },
+  { "id": 21, "name": "Emerald Velvet Lehenga", "price": 1499, "img": "../../assets/images/women10.jpg", "gender": "women", "category": "lehenga", "style": "traditional", "color": "green", "occasions": ["wedding", "engagement", "reception"] },
+  { "id": 22, "name": "Heavy Bridal Saree", "price": 1099, "img": "../../assets/images/women11.jpg", "gender": "women", "category": "saree", "style": "traditional", "color": "red", "occasions": ["wedding", "bridal"] },
+  { "id": 23, "name": "Silver Sequin Gown", "price": 1399, "img": "../../assets/images/women12.jpg", "gender": "women", "category": "gown", "style": "western", "color": "silver", "occasions": ["party", "cocktail", "new-year"] },
+  { "id": 24, "name": "The Pastel Garden Look", "price": 3999, "img": "../../assets/images/couple1.jpg", "gender": "couple", "category": "couple-set", "style": "traditional", "color": "lavender", "occasions": ["wedding"] },
+  { "id": 25, "name": "Casual Date Night", "price": 2999, "img": "../../assets/images/couple2.jpg", "gender": "couple", "category": "couple-set", "style": "elegant", "color": "black", "occasions": ["engagement"] },
+  { "id": 26, "name": "Reception Couple Set - Gold", "price": 3499, "img": "../../assets/images/couple3.jpg", "gender": "couple", "category": "couple-set", "style": "traditional", "color": "gold", "occasions": ["reception"] },
+  { "id": 27, "name": "Maharashtrian Wedding", "price": 2499, "img": "../../assets/images/couple9.jpg", "gender": "couple", "category": "couple-set", "style": "vibrant", "color": "red", "occasions": ["sangeet"] },
+  { "id": 28, "name": "Sophisticated Pastel Glamour", "price": 2299, "img": "../../assets/images/couple6.jpg", "gender": "couple", "category": "couple-set", "style": "traditional", "color": "grey", "occasions": ["wedding"] },
+  { "id": 29, "name": "South Indian Heritage", "price": 1999, "img": "../../assets/images/couple8.jpg", "gender": "couple", "category": "couple-set", "style": "vibrant", "color": "green", "occasions": ["haldi"] },
+  { "id": 30, "name": "The Marigold Muse", "price": 2799, "img": "../../assets/images/couple7.jpg", "gender": "couple", "category": "couple-set", "style": "elegant", "color": "yellow", "occasions": ["anniversary", "party"] },
+  { "id": 31, "name": "Minimalist Daytime Chic", "price": 2199, "img": "../../assets/images/couple4.jpg", "gender": "couple", "category": "couple-set", "style": "traditional", "color": "purple", "occasions": ["pre-wedding", "photoshoot"] }
+];
+
+
+// CART & AUTH
+function updateCartCount(){ const cart = JSON.parse(localStorage.getItem('cart') || '[]'); document.getElementById('cartCount').innerText = cart.length; }
+function checkAuth(){ const user = localStorage.getItem('user'); if(user){ document.getElementById('loginBtn').style.display='none'; document.getElementById('registerBtn').style.display='none'; document.getElementById('logoutBtn').style.display='inline-block'; document.getElementById('profileBtn').style.display='inline-block'; } }
+function logout(){ localStorage.removeItem('user'); location.reload(); }
+updateCartCount(); checkAuth();
+
+// COLOR SELECTION
+let selectedColors = [];
+function selectColor(btn) {
+  const color = btn.dataset.color;
+  if(btn.classList.contains('active')) { btn.classList.remove('active'); selectedColors = selectedColors.filter(c => c !== color); }
+  else { if(selectedColors.length < 3) { btn.classList.add('active'); selectedColors.push(color); } else { alert('You can select up to 3 colors'); } }
+}
+
+// BUDGET MAPPING
+function getBudgetRange(budget){
+  switch(budget){ case 'low': return {min:0,max:999}; case 'medium': return {min:1000,max:1999}; case 'high': return {min:2000,max:3499}; case 'premium': return {min:3500,max:10000}; default: return {min:0,max:10000}; }
+}
+
+// OCCASION MAPPING
+function mapOccasion(occasion){
+  const mapping = { 'wedding':'wedding', 'engagement':'engagement','reception':'reception','sangeet':'sangeet','party':'party','festival':'festive','casual':'casual','formal':'formal','photoshoot':'photoshoot'};
+  return mapping[occasion] || occasion;
+}
+
+// STYLE TIPS
+const styleTips = {
+  men: { wedding:["Ensure the sherwani is well-fitted at shoulders","Coordinate your mojari with the outfit color","Accessorize with a statement brooch","Consider a matching pocket square"],
+  party:["A well-fitted blazer elevates any look","Don't forget statement cufflinks","Match your belt with shoe color","Keep accessories minimal but impactful"],
+  festival:["Choose breathable fabrics for comfort","Bright colors work well for festivals","Layer with an ethnic jacket","Comfortable footwear is key"],
+  formal:["Keep colors classic and subdued","Ensure proper fit at shoulders and waist","Match your tie with pocket square","Polished shoes complete the look"],
+  engagement:["Stand out with rich colors","Coordinate with your partner subtly","Jewelry should be elegant, not flashy","Consider the venue theme"],
+  default:["Focus on fit over fashion","Quality accessories make a difference","Comfort is as important as style","Layer thoughtfully for versatility"] },
+  women: { wedding:["Get the blouse stitched to perfect fit","Statement jewelry completes the look","Consider comfortable heel height","Drape the dupatta elegantly"],
+  party:["Less is more with accessories","A good clutch ties the outfit together","Ensure comfort for dancing","Bold lip color adds glamour"],
+  festival:["Mix traditional with contemporary pieces","Jhumkas are festival essentials","Comfortable footwear for long days","Layer your accessories"],
+  engagement:["Choose soft, elegant colors","Delicate jewelry works best","Consider the photography backdrop","Hair styling should complement the outfit"],
+  default:["Invest in versatile pieces","Statement earrings elevate any look","Comfort enables confidence","Mix high and low pieces"] },
+  couple: { wedding:["Coordinate colors but don't match exactly","His turban/stole should complement her dupatta","Plan poses showcasing both outfits","Book matching accessories together"],
+  engagement:["Subtle coordination looks more elegant","Consider the venue theme","Complement each other's silhouettes","Plan for outfit changes"],
+  photoshoot:["Flowing fabrics photograph beautifully","Avoid very busy patterns","Solid colors with slight coordination work best","Consider the shoot location"],
+  default:["Communication is key for coordination","Plan outfits together","Consider the event photography","Balance patterns and solids"] }
+};
+
+// GENERATE SUGGESTIONS
+async function generateSuggestions(e){
+  e.preventDefault();
+  const gender = document.getElementById('gender').value;
+  const occasion = document.getElementById('occasion').value;
+  const style = document.getElementById('style').value;
+  const budget = document.getElementById('budget').value;
+
+  document.getElementById('placeholder').style.display='none';
+  document.getElementById('suggestions').style.display='none';
+  document.getElementById('loading').style.display='block';
+  document.getElementById('generateBtn').disabled = true;
+
+  const priceRange = getBudgetRange(budget);
+  const mappedOccasion = mapOccasion(occasion);
+
+  let products = allProducts.filter(p=>p.gender===gender);
+  products = products.filter(p=>p.price>=priceRange.min && p.price<=priceRange.max);
+  products = products.filter(p=>p.occasions.some(o=>o.toLowerCase()===mappedOccasion.toLowerCase()));
+  if(style) products = products.filter(p=>p.style.toLowerCase()===style.toLowerCase());
+  if(selectedColors.length>0) products = products.filter(p=>selectedColors.includes(p.color.toLowerCase()));
+
+  await new Promise(r=>setTimeout(r,1500));
+
+  document.getElementById('loading').style.display='none';
+  document.getElementById('suggestions').style.display='block';
+  document.getElementById('generateBtn').disabled = false;
+
+  const genderTips = styleTips[gender] || styleTips.men;
+  const tips = genderTips[occasion] || genderTips.default || styleTips.men.default;
+
+  let html='';
+  if(products.length===0){
+    html=`<div class="suggestion-card">
+          <h3>🎨 Custom Recommendation</h3>
+          <p>We couldn't find exact matches for your preferences. Our experts can help you find the perfect outfit for your ${occasion}!</p>
+          <div class="suggestion-actions">
+            <a href="../info/contact.html" class="action-btn primary">Contact Us</a>
+            <a href="${gender==='couple'?'../rentals/couple-rent.html':'../rentals/'+gender+'-rent.html'}" class="action-btn secondary">Browse All</a>
+          </div></div>`;
+  } else {
+    products.slice(0,4).forEach((p,i)=>{
+      const rentUrl=`../rentals/rent-booking.html?name=${encodeURIComponent(p.name)}&price=${p.price}&img=${encodeURIComponent(p.img)}`;
+      html+=`<div class="suggestion-card" style="position:relative; padding-left:140px; min-height:160px;">
+            <img src="${p.img}" alt="${p.name}" style="position:absolute; left:20px; top:20px; width:100px; height:120px; object-fit:cover; border-radius:8px;">
+            <h3>${i===0?'⭐ Top Pick: ':''}${p.name}</h3>
+            <div class="outfit-items" style="margin:10px 0;">
+              <span class="outfit-item">${p.category}</span>
+              <span class="outfit-item">${p.style}</span>
+              <span class="outfit-item">${p.color}</span>
+              ${p.occasions.slice(0,2).map(o=>`<span class="outfit-item">${o}</span>`).join('')}
+            </div>
+            <p style="color:#b22222;font-weight:600; margin:10px 0;">₹${p.price}/day</p>
+            <div class="suggestion-actions">
+              <a href="${rentUrl}" class="action-btn primary">Rent Now</a>
+              <button class="action-btn secondary" onclick="addToCart('${p.name.replace(/'/g,"\\'")}', ${p.price}, '${p.img}')">Add to Cart</button>
+            </div>
+          </div>`;
+    });
+    if(products.length>4){
+      html+=`<div style="text-align:center; margin:20px 0;">
+            <a href="${gender==='couple'?'../rentals/couple-rent.html':'../rentals/'+gender+'-rent.html'}" class="action-btn primary" style="display:inline-block;">
+              View All ${products.length} Matching Products →
+            </a></div>`;
+    }
+  }
+
+  // Style tips
+  html+=`<div class="style-tips">
+        <h4>💡 Pro Styling Tips for ${occasion.charAt(0).toUpperCase()+occasion.slice(1)}</h4>
+        <ul>${tips.map(t=>`<li>${t}</li>`).join('')}</ul></div>`;
+
+  // Color tips
+  if(selectedColors.length>0){
+    html+=`<div class="style-tips" style="background: linear-gradient(135deg, #e8f5e9, #c8e6c9); margin-top: 15px;">
+        <h4>🎨 Color Advice for ${selectedColors.join(', ')}</h4>
+        <ul>
+          <li>Your selected colors work great for ${occasion} events</li>
+          <li>Consider ${selectedColors[0]} as your primary outfit color</li>
+          <li>Use lighter shades for daytime, deeper tones for evening</li>
+          <li>Metallic accessories complement your color choices well</li>
+        </ul></div>`;
+  }
+
+  // AI insights
+  html+=`<div class="style-tips" style="background: linear-gradient(135deg, #e3f2fd, #bbdefb); margin-top: 15px;">
+        <h4>🤖 AI Insight</h4>
+        <ul>
+          <li>Found ${products.length} products matching your criteria</li>
+          <li>Filtered by: ${gender}, ${occasion}, ${budget} budget</li>
+          <li>Style preference: ${style||'Any'}</li>
+          ${selectedColors.length>0?`<li>Color preference: ${selectedColors.join(', ')}</li>`:''}
+        </ul></div>`;
+
+  document.getElementById('suggestions').innerHTML=html;
+}
+
+// ADD TO CART
+function addToCart(name,price,img){
+  const cart=JSON.parse(localStorage.getItem('cart')||'[]');
+  const exists=cart.find(item=>item.name===name);
+  if(exists){ alert('Item already in cart!'); return; }
+  cart.push({name,price,img,fromDate:'',toDate:'',days:0,subtotal:0});
+  localStorage.setItem('cart',JSON.stringify(cart));
+  updateCartCount();
+  alert('Added to cart!');
+}
+
+document.getElementById('stylingForm').addEventListener('submit',generateSuggestions);
+</script>
+
+</body>
+</html>
